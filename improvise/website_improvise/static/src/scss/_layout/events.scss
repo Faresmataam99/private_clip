@@ -1,0 +1,223 @@
+//filters + search
+.o_wevent_index_topbar_filters {
+    @include media-breakpoint-up(xl) {
+        transform: translateY(-50%);
+    }
+}
+.o_wevent_event_searchbar_form {
+    min-width: 250px;
+    margin-top: 0 !important;
+}
+.o_wevent_index .o_wevent_event_searchbar_form > input,
+.o_wevent_index .o_wevent_index_topbar_filters .dropdown-toggle {
+    border-color: o-color("o-color-1");
+    background-color: white !important;
+    &:focus {
+        border-color: o-color("o-color-3");
+        background-color: lighten(o-color("o-color-3"), 32) !important;        
+    }
+}
+.o_wevent_index .o_wevent_index_topbar_filters .dropdown-menu {
+    background-color: white;
+    border: none;
+}
+.o_wevent_index_topbar_filters .dropdown-item.active {
+    background-color: rgba(o-color('o-color-1'), 0.1);
+}
+//max-height filter dropdown
+.o_wevent_index .o_wevent_index_topbar_filters .dropdown-menu {
+    max-height: 50vh !important;
+}
+//popup
+.x_modal_level {
+    max-width: 500px;
+} 
+
+//card list
+.o_wevent_event,
+.o_wevent_index {
+    background-color: #f4f5f5;
+
+}
+#o_wevent_index_main_col {
+    margin-top: 0 !important;
+    a:hover {
+        opacity: 1 !important;
+    }
+    article {
+        background-color: white;
+        border: 2px solid transparent !important;
+        transition: $transition !important;
+        &:hover {
+            border-color: o-color("o-color-3") !important;
+            opacity: 1;
+            transform: translateY(-8px);
+            .x_event_card_header_icon {
+                background-color: o-color("o-color-3") !important;
+            }
+        }
+        //body
+        .card-body {
+            background-color: white !important;
+            font-size: 0.9rem;
+            .x_event_card_header_icon {
+                width: 70px;
+                height: 70px;
+                transition: $transition;
+                img {
+                    width: 100%;
+                    height: 100%;
+                    transform-origin: top left;
+                    transform: scale(0.7) translate(-50%, -50%) !important;
+                    object-fit: contain;
+                }
+            }
+        }
+    }
+} 
+
+//single event
+.o_wevent_theme_bg_base {
+    background-color: transparent !important;
+}
+.o_wevent_theme_bg_light {
+    background-color: white !important;
+}
+//cover 
+.x_event_cover__icon {
+    width: 95px;
+    height: 95px;
+    background-color: o-color("o-color-7");
+    transition: $transition;
+    img {
+        width: 100%;
+        height: 100%;
+        transform-origin: top left;
+        transform: scale(0.7) translate(-50%, -50%) !important;
+        object-fit: contain;
+    }
+}
+//sidebar 
+.o_wevent_event .o_wevent_theme_bg_light {
+    padding: 0 !important;
+    .d-none.d-lg-block > div,
+    .o_wevent_sidebar_block {
+        padding: 3rem !important;
+        margin: 0 !important;
+    }
+    .o_wevent_sidebar_title {
+        font-size: 1.5rem;
+    }
+}
+//registration block in sidebar
+.o_wevent_sidebar_block.x_event_registration {
+
+    /* .btn.btn-primary {
+         background-color: o-color("o-color-3");
+         border-color: o-color("o-color-3");
+    } */
+
+    .alert.alert-info {
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        div, button {
+            max-width: none;
+            margin-left: 0 !important;
+            text-align: center;
+        }
+    }
+
+    #registration_form {
+        margin-bottom: 0 !important;
+        .row {
+            margin-left: 0 !important;
+            margin-right: 0 !important;
+        }
+    
+        input, select {
+            display: block;
+            width: 100% !important;
+            margin-bottom: 1rem;
+        }
+
+        #o_wevent_tickets {
+
+            .row {
+                padding: 0 !important;
+                border-bottom: none !important;
+                flex-direction: column;
+                margin-bottom: 1rem;
+                > div {
+                    width: 100% !important;
+                    max-width: none;
+                    margin-left: 0 !important;
+                    padding: 0 !important;
+                    flex-direction: column;
+                    .o_wevent_registration_multi_select{
+                        flex-shrink: 300;
+                    }
+                    div {
+                        margin-left: 0 !important;
+                        width: 100% !important;
+                    }
+                    select {
+                        margin-top: 0.5rem;
+                    }
+                    .o_wevent_nowrap {
+                        white-space: inherit !important;
+                    }
+                }
+            }
+        }
+    }
+
+    //alert
+    .alert {
+        flex-direction: column !important;
+        flex-wrap: wrap;
+        .col {
+            width: 100% !important;
+        }
+    }
+}
+
+//Sidebar icons
+.o_wevent_sidebar_block address .fa {
+    vertical-align: middle;
+}
+.o_wevent_sidebar_block address .fa.fa-phone:before,
+.o_wevent_sidebar_block address .fa.fa-envelope:before,
+.o_wevent_sidebar_block address .fa.fa-mobile:before {
+    content: "";
+    display: block;
+    width: 17px;
+    height: 22px;
+}
+.o_wevent_sidebar_block address .fa.fa-phone:before {
+    background: url('/web/image/website_improvise.img_icons_phone') no-repeat center center / contain;
+}
+.o_wevent_sidebar_block address .fa.fa.fa-envelope:before {
+    background: url('/web/image/website_improvise.img_icons_email') no-repeat center center / contain;
+}
+.o_wevent_sidebar_block address .fa.fa-mobile:before {
+    background: url('/web/image/website_improvise.img_icons_mobile') no-repeat center center / contain;
+}
+.o_wevent_sidebar_block a:not(.btn) {
+    color: o-color('o-color-7');
+}
+
+//social media in sidebar
+.o_wevent_sidebar_block .s_share.o_wevent_sidebar_social > .o_wevent_social_link {
+    background-color: o-color("o-color-3");
+    color: white !important;
+    border: none;
+    &:hover {
+        color: white !important;
+    }
+}
+
+//hide searchbar event
+.o_wevent_index_topbar_filters .o_searchbar_form {
+    opacity: 0;
+    pointer-events: none;
+}

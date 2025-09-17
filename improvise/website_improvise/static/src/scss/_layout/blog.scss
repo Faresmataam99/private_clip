@@ -1,0 +1,43 @@
+//listing
+#o_wblog_posts_loop .o_wblog_post > a {
+    position: relative;
+    overflow: hidden;
+    border-radius: $border-radius;
+
+    //cover
+    .o_record_cover_container {
+        padding-top: 50% !important;
+    }
+
+    //hover
+    &:hover {
+        opacity: 1 !important;
+        .x_blog_read_icon {
+            opacity: 0.9 !important;
+        }
+    }
+
+    //cover icon
+    .x_blog_read_icon {
+        transition: $transition;
+    }
+}
+
+//font weight intro
+.website_blog .o_wblog_post_title #o_wblog_post_subtitle {
+    font-weight: var(--body-font-weight);
+}
+
+//hide cover
+#o_wblog_blog_top .o_wblog_post_page_cover .o_record_cover_image,
+#o_wblog_blog_top .o_record_cover_filter {
+    display: none !important;
+}
+
+//single post
+
+//hide cover
+.blog_header .o_record_cover_filter,
+.blog_header .o_record_cover_component {
+    display: none;
+}

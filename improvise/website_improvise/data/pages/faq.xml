@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+
+    <!-- FAQ -->
+    <record id="website_improvise.faq" model="website.page">
+        <field name="is_published" eval="False" />
+        <field name="key">website_improvise.faq</field>
+        <field name="name">FAQ</field>
+        <field name="type">qweb</field>
+        <field name="url">/faq</field>
+        <field name="website_id">1</field>
+        <field name="header_overlay" eval="False"/>
+        <field name="arch" type="xml">
+            <t name="FAQ" t-name="website_improvise.faq">
+                <t t-call="website.layout">
+
+                    <!-- Title -->
+                    <t t-set="additional_title" t-value="FAQ" />
+
+                    <!-- Content -->
+                    <div id="wrap" class="oe_structure">
+
+                        <!-- Title -->
+                        <section class="s_title pt64 pb64 o_colored_level o_cc o_cc5" data-vcss="001" data-snippet="s_title" data-name="Titre">
+                            <div class="s_allow_columns o_container_small">
+                                <h1 class="text-center h2">FAQ</h1>
+                            </div>
+                        </section>
+
+                        <!-- Table of Content -->
+                        <section class="s_table_of_content o_cc o_cc1 o_colored_level pt80 pb104" data-snippet="s_table_of_content" data-name="Table des matières">
+                            <div class="container">
+                                <div class="row s_nb_column_fixed">
+                                    
+                                    <div class="s_table_of_content_main oe_structure oe_empty o_colored_level col-lg-9" data-name="Content">
+                                        <section class="pb16 o_colored_level">
+                                            <h2 data-anchor="true" id="table_of_content_heading_1697552266801_83">Système intuitif</h2>
+                                            <h4>Ce que vous voyez est ce que vous obtenez</h4>
+                                            <p>Insérez des styles de texte tels que des en-têtes, des caractères gras, italiques, des listes et des polices avec un simple éditeur WYSIWYG. Flexible et facile à utiliser.</p>
+                                            <h4>Outil de personnalisation</h4>
+                                            <p>Cliquez et modifiez le contenu directement depuis le frontend : pas besoin d'aller dans un backend complexe.</p>
+                                            <h4>Système de construction par blocs</h4>
+                                            <p>Créez votre page à partir de zéro en glissant-déposant des blocs de construction, prédéfinis et totalement personnalisables.</p>
+                                        </section>
+                                        <section class="pb16 o_colored_level">
+                                            <h2 data-anchor="true" id="table_of_content_heading_1697552266802_84">Caractéristiques de conception</h2>
+                                            <h4>Modèles basés sur Bootstrap</h4>
+                                            <p>Créez facilement vos propres modèles Odoo grâce à un HTML propre structure et bootstrap CSS.</p>
+                                            <h4>Thèmes professionnels</h4>
+                                            <p>Changez de thème en quelques clics, et parcourez le catalogue Odoo de thèmes prêts à l'emploi disponibles dans notre boutique d'applications.</p>
+                                        </section>
+                                    </div>
+                                    <div class="s_table_of_content_navbar_wrap s_table_of_content_navbar_sticky d-print-none d-none d-lg-block o_not_editable o_cc o_cc1 o_colored_level s_table_of_content_vertical_navbar col-lg-3" data-name="Navbar">
+                                        <div class="s_table_of_content_navbar list-group o_no_link_popover"><a href="#table_of_content_heading_1697552266801_83" class="table_of_content_link list-group-item list-group-item-action py-2 border-0 rounded-0 active">Système intuitif</a><a href="#table_of_content_heading_1697552266802_84" class="table_of_content_link list-group-item list-group-item-action py-2 border-0 rounded-0">Caractéristiques de conception</a></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+                        
+                    </div>
+
+                </t>
+            </t>
+        </field>
+    </record>
+
+</odoo>

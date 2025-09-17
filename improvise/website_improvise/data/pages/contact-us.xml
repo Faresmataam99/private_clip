@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Disable Default Contact -->
+    <record id="website.contactus" model="ir.ui.view">
+        <field name="active" eval="False" />
+    </record>
+
+    <!-- Contact -->
+    <record id="website_improvise.contact" model="website.page">
+        <field name="is_published" eval="True" />
+        <field name="key">website_improvise.contact</field>
+        <field name="name">Contact us</field>
+        <field name="type">qweb</field>
+        <field name="url">/contact</field>
+        <field name="website_id">1</field>
+        <field name="arch" type="xml">
+            <t name="Contact" t-name="website_improvise.contact">
+                <t t-call="website.layout">
+
+                    <!-- Title -->
+                    <t t-set="additional_title" t-value="Contact" />
+
+                    <!-- Content -->
+                    <div id="wrap" class="oe_structure">
+            
+                        <!-- Title -->
+                        <section class="s_title pt64 pb64 o_colored_level o_cc o_cc5" data-vcss="001" data-snippet="s_title" data-name="Titre">
+                            <div class="s_allow_columns o_container_small">
+                                <h1 class="text-center h2">Contactez l'ASBL Improvise! à Liège, Namur, Ciney, Louvain-la-Neuve et Bruxelles</h1>
+                            </div>
+                        </section>
+
+                        <section class="s_features pt32 pb32 o_colored_level" data-snippet="s_features" data-name="Fonctionnalités">
+                            <div class="container">
+                                <div class="row">
+
+                                    <!-- Col 1 -->
+                                    <div class="pt32 pb32 o_colored_level px-4 col-lg-6">       
+
+                                        <h2 class="text-center">Nos lieux pour improviser</h2>                                        
+                                        <!-- Map -->
+                                        <section class="s_embed_code text-center pt0 pb0 o_colored_level" data-snippet="s_embed_code" data-name="Embed Code">
+                                            <div class="s_embed_code_embedded container o_not_editable"><iframe src="https://www.google.com/maps/d/embed?mid=11IT3zdTmB116ri7VRO4zrED80r7wV_k&amp;ehbc=2E312F&amp;noprof=1" width="100%" height="480"/></div>
+                                        </section>
+
+                                    </div>
+
+                                    <!-- Col 2 -->
+                                    <div class="pt32 pb32 o_colored_level px-4 col-lg-6">
+                                        <h2 class="text-center">Nous contacter</h2>
+                                        <section class="s_website_form pt16 pb16" data-vcss="001" data-snippet="s_website_form" data-name="Formulaire">
+                                            <div class="container">
+                                                <form action="/website/form/" method="post" enctype="multipart/form-data" class="o_mark_required" data-mark="*" data-pre-fill="true" data-success-mode="redirect" data-success-page="/contactus-thank-you" data-model_name="mail.mail">
+                                                    <div class="s_website_form_rows row s_col_no_bgcolor">
+                            
+                                                        <!-- Input 1 -->
+                                                        <div class="s_website_form_field mb-3 col-12 s_website_form_custom s_website_form_required" data-type="char" data-name="Field">                                                        
+                                                            <label class="s_website_form_label" style="width: 200px" for="olji2xri7ho"><span class="s_website_form_label_content">Prénom</span><span class="s_website_form_mark">*</span></label>
+                                                            <input type="text" class="form-control s_website_form_input" name="Prénom" required="1" placeholder="" id="olji2xri7ho" data-fill-with="name"/>                                
+                                                        </div>
+
+                                                        <!-- Input 2 -->
+                                                        <div class="s_website_form_field mb-3 col-12 s_website_form_custom s_website_form_required" data-type="char" data-name="Field">
+                                                            <label class="s_website_form_label " style="width: 200px" for="oci9n6fdtcxk"><span class="s_website_form_label_content">Nom</span><span class="s_website_form_mark">*</span></label>
+                                                            <input type="text" class="form-control s_website_form_input" name="Nom" required="true" placeholder="" id="oci9n6fdtcxk" data-fill-with="name"/>
+                                                        </div>
+                                
+                                                        <!-- Input 3 -->
+                                                        <div class="s_website_form_field mb-3 col-12 s_website_form_model_required" data-type="email" data-name="Field">
+                                                            <label class="s_website_form_label " style="width: 200px" for="ov5znoz6q68"><span class="s_website_form_label_content">Email</span><span class="s_website_form_mark">*</span></label>
+                                                            <input type="email" class="form-control s_website_form_input" name="email_from" required="true" placeholder="" id="ov5znoz6q68" data-fill-with="email"/>
+
+                                                        </div>
+
+                                                        <!-- Input 4 -->
+                                                        <div class="s_website_form_field mb-3 col-12 s_website_form_model_required" data-type="char" data-name="Field">
+                                                            <label class="s_website_form_label " style="width: 200px" for="o72y8idsn6j"><span class="s_website_form_label_content">Concerne</span><span class="s_website_form_mark">*</span></label>
+                                                            <input type="text" class="form-control s_website_form_input" name="subject" required="true" value="" placeholder="" id="o72y8idsn6j" data-fill-with="undefined"/>
+                                                        </div>
+
+                                                        <!-- Input 5 -->
+                                                        <div class="s_website_form_field mb-3 col-12 s_website_form_custom s_website_form_required" data-type="text" data-name="Field">
+                                                            <label class="s_website_form_label " style="width: 200px" for="o5avnk827y0u"><span class="s_website_form_label_content">Ton message</span><span class="s_website_form_mark">*</span></label>
+                                                            <textarea class="form-control s_website_form_input" name="Ton message" required="1" placeholder="" id="o5avnk827y0u" rows="3"/>
+                                                        </div>
+
+                                                        <div class="s_website_form_field mb-3 col-12    s_website_form_dnone" data-name="Field">
+                                                            <div class="row s_col_no_resize s_col_no_bgcolor">
+                                                                <label class="col-form-label col-sm-auto s_website_form_label " style="width: 200px"><span class="s_website_form_label_content"/></label>
+                                                                <div class="col-sm">    
+                                                                    <input type="hidden" class="form-control s_website_form_input" name="email_to" value="info@yourcompany.example.com"/>
+                                                                    <div class="s_website_form_field_description small form-text text-muted">
+                                                                        Séparez les adresses email par une virgule.
+                                                                    </div>
+                            
+                                                                </div>
+                                                            </div>
+                                                        </div>
+
+                                                        <!-- Submit button -->
+                                                        <div class="mb-0 py-2 col-12 s_website_form_submit text-start s_website_form_no_submit_label" data-name="Submit Button">
+                                                            <div style="width: 200px;" class="s_website_form_label"/>
+                                                            <a href="#" role="button" class="btn btn-primary btn-lg s_website_form_send">Soumettre</a>
+                                                            <span id="s_website_form_result"/>
+                                                        </div>
+
+                                                    </div>
+                                                </form>
+                                            </div>
+                                        </section>
+
+                                        <p><br/></p>
+
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- Newsletter & Social -->
+                        <section class="s_three_columns pt32 pb80 o_colored_level o_cc o_cc1" data-vcss="001" data-snippet="s_three_columns" data-name="Columns">
+                            <div class="container">
+                                <div class="row d-flex align-items-stretch">
+                                    <div class="s_col_no_bgcolor pt16 pb16 col-lg-6 o_anim_slide_in o_anim_from_bottom" style="--wanim-intensity: 15; animation-delay: 0.3s; animation-duration: 0.3s;">
+                                        <h2 class="text-center h3 mb-2">Inscris-toi à notre newsletter</h2>
+                                        <p class="text-center">pour ne louper aucun de nos ateliers et évènements</p>
+                                        <!-- Newsletter -->
+                                        <div class="s_newsletter_subscribe_form s_newsletter_list js_subscribe" data-vxml="001" data-list-id="1" data-name="Newsletter" data-snippet="s_newsletter_subscribe_form">
+                                            <div class="input-group">
+                                                <input type="email" name="email" class="js_subscribe_value form-control" placeholder="your email..."/>
+                                                <a role="button" href="#" class="btn btn-primary js_subscribe_btn o_submit">Subscribe</a>
+                                                <a role="button" href="#" class="btn btn-success js_subscribed_btn d-none o_submit" disabled="disabled">Thanks</a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="s_col_no_bgcolor pt16 pb16 col-lg-6 o_anim_slide_in o_anim_from_bottom" style="--wanim-intensity: 15; animation-delay: 0.3s; animation-duration: 0.6s;">
+                                        <h2 class="text-center h3 mb-2">Suis-nous sur les réseaux sociaux</h2>
+                                        <p class="text-center">pour suivre nos aventures improvisées</p>
+                                        <!-- Social Media -->
+                                        <div class="s_social_media o_not_editable text-center" data-snippet="s_social_media" data-name="Social Media">
+                                            <h4 class="s_social_media_title d-none">Social Media</h4>
+                                            <a href="/website/social/facebook" class="s_social_media_facebook" target="_blank">
+                                                <i class="fa fa-facebook rounded fa-2x text-o-color-2" style="background-color: #4f6aa4;" />
+                                            </a>
+                                            <a href="/website/social/instagram" class="s_social_media_instagram" target="_blank">
+                                                <i class="fa fa-instagram rounded fa-2x text-o-color-2" style="background-color: #e7536f;" />
+                                            </a>
+                                            <a href="/website/social/youtube" class="s_social_media_youtube" target="_blank">
+                                                <i class="fa fa-youtube rounded fa-2x text-o-color-2" style="background-color: #d23639;" />
+                                            </a>
+                                            <a href="/website/social/linkedin" class="s_social_media_linkedin" target="_blank">
+                                                <i class="fa fa-linkedin rounded fa-2x text-o-color-2" style="background-color: #0967c3;" />
+                                            </a>
+                                        </div>
+                                    </div>
+                                    
+                                </div>
+                            </div>
+                        </section>
+
+                    </div>
+
+                </t>
+            </t>
+        </field>
+    </record>
+
+</odoo>

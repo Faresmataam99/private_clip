@@ -1,0 +1,456 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Branding -->
+    <record id="logo" model="ir.attachment">
+        <field name="name">improvise Logo</field>
+        <field name="datas" type="base64" file="website_improvise/static/src/img/logo-color.svg"/>
+        <field name="res_model">ir.ui.view</field>
+        <field name="public" eval="True"/>
+    </record>
+
+    <!-- Sponsors -->
+    <record id="img_sponsor_1" model="ir.attachment">
+        <field name="name">Logo jphec</field>
+        <field name="datas" type="base64" file="website_improvise/static/src/img/_content/_sponsors/jphec.svg"/>
+        <field name="res_model">ir.ui.view</field>
+        <field name="public" eval="True"/>
+    </record>
+    <record id="img_sponsor_2" model="ir.attachment">
+        <field name="name">Logo La Confrérire</field>
+        <field name="datas" type="base64" file="website_improvise/static/src/img/_content/_sponsors/laconfrerire.svg"/>
+        <field name="res_model">ir.ui.view</field>
+        <field name="public" eval="True"/>
+    </record>
+    <record id="img_sponsor_3" model="ir.attachment">
+        <field name="name">Logo Province Liège</field>
+        <field name="datas" type="base64" file="website_improvise/static/src/img/_content/_sponsors/provinceliege.svg"/>
+        <field name="res_model">ir.ui.view</field>
+        <field name="public" eval="True"/>
+    </record>
+    <record id="img_sponsor_4" model="ir.attachment">
+        <field name="name">Logo Takotak</field>
+        <field name="datas" type="base64" file="website_improvise/static/src/img/_content/_sponsors/takotak.svg"/>
+        <field name="res_model">ir.ui.view</field>
+        <field name="public" eval="True"/>
+    </record>
+    <record id="img_sponsor_5" model="ir.attachment">
+        <field name="name">Logo Université de Liège</field>
+        <field name="datas" type="base64" file="website_improvise/static/src/img/_content/_sponsors/uliege.svg"/>
+        <field name="res_model">ir.ui.view</field>
+        <field name="public" eval="True"/>
+    </record>
+    <record id="img_sponsor_6" model="ir.attachment">
+        <field name="name">Logo Valheureux</field>
+        <field name="datas" type="base64" file="website_improvise/static/src/img/_content/_sponsors/valheureux.svg"/>
+        <field name="res_model">ir.ui.view</field>
+        <field name="public" eval="True"/>
+    </record>
+
+    <!-- SVG -->
+    <record id="img_spontaneous" model="ir.attachment">
+        <field name="name">Spontaneous illustration</field>
+        <field name="datas" type="base64" file="website_improvise/static/src/img/_svg/spontaneous.svg"/>
+        <field name="res_model">ir.ui.view</field>
+        <field name="public" eval="True"/>
+    </record>
+    <record id="img_public" model="ir.attachment">
+        <field name="name">Public illustration</field>
+        <field name="datas" type="base64" file="website_improvise/static/src/img/_svg/public.svg"/>
+        <field name="res_model">ir.ui.view</field>
+        <field name="public" eval="True"/>
+    </record>
+    <record id="img_team" model="ir.attachment">
+        <field name="name">Team illustration</field>
+        <field name="datas" type="base64" file="website_improvise/static/src/img/_svg/team.svg"/>
+        <field name="res_model">ir.ui.view</field>
+        <field name="public" eval="True"/>
+    </record>
+    <record id="img_quote" model="ir.attachment">
+        <field name="name">Quote picto</field>
+        <field name="datas" type="base64" file="website_improvise/static/src/img/_svg/quote.svg"/>
+        <field name="res_model">ir.ui.view</field>
+        <field name="public" eval="True"/>
+    </record>
+    <record id="img_warmup" model="ir.attachment">
+        <field name="name">Warm up illustration</field>
+        <field name="datas" type="base64" file="website_improvise/static/src/img/_svg/echauffement.svg"/>
+        <field name="res_model">ir.ui.view</field>
+        <field name="public" eval="True"/>
+    </record>
+    <record id="img_exercices" model="ir.attachment">
+        <field name="name">Exercices illustration</field>
+        <field name="datas" type="base64" file="website_improvise/static/src/img/_svg/exercices.svg"/>
+        <field name="res_model">ir.ui.view</field>
+        <field name="public" eval="True"/>
+    </record>
+    <record id="img_final" model="ir.attachment">
+        <field name="name">Final exercices illustration</field>
+        <field name="datas" type="base64" file="website_improvise/static/src/img/_svg/exercice-final.svg"/>
+        <field name="res_model">ir.ui.view</field>
+        <field name="public" eval="True"/>
+    </record>
+    <record id="img_arrow" model="ir.attachment">
+        <field name="name">Arrow illustration</field>
+        <field name="datas" type="base64" file="website_improvise/static/src/img/_svg/arrow.svg"/>
+        <field name="res_model">ir.ui.view</field>
+        <field name="public" eval="True"/>
+    </record>
+    <record id="img_read" model="ir.attachment">
+        <field name="name">Read more</field>
+        <field name="datas" type="base64" file="website_improvise/static/src/img/_svg/read-more.svg"/>
+        <field name="res_model">ir.ui.view</field>
+        <field name="public" eval="True"/>
+    </record>
+    <record id="img_beginner" model="ir.attachment">
+        <field name="name">Beginner</field>
+        <field name="datas" type="base64" file="website_improvise/static/src/img/_svg/beginner.svg"/>
+        <field name="res_model">ir.ui.view</field>
+        <field name="public" eval="True"/>
+    </record>
+    <record id="img_advanced" model="ir.attachment">
+        <field name="name">Advanced</field>
+        <field name="datas" type="base64" file="website_improvise/static/src/img/_svg/advanced.svg"/>
+        <field name="res_model">ir.ui.view</field>
+        <field name="public" eval="True"/>
+    </record>
+
+    <!-- Modules -->
+    <record id="img_module_1" model="ir.attachment">
+        <field name="name">Module 1</field>
+        <field name="datas" type="base64" file="website_improvise/static/src/img/_svg/_modules/module-1.svg"/>
+        <field name="res_model">ir.ui.view</field>
+        <field name="public" eval="True"/>
+    </record>
+    <record id="img_module_2" model="ir.attachment">
+        <field name="name">Module 2</field>
+        <field name="datas" type="base64" file="website_improvise/static/src/img/_svg/_modules/module-2.svg"/>
+        <field name="res_model">ir.ui.view</field>
+        <field name="public" eval="True"/>
+    </record>
+    <record id="img_module_3" model="ir.attachment">
+        <field name="name">Module 3</field>
+        <field name="datas" type="base64" file="website_improvise/static/src/img/_svg/_modules/module-3.svg"/>
+        <field name="res_model">ir.ui.view</field>
+        <field name="public" eval="True"/>
+    </record>
+    <record id="img_module_4" model="ir.attachment">
+        <field name="name">Module 4</field>
+        <field name="datas" type="base64" file="website_improvise/static/src/img/_svg/_modules/module-4.svg"/>
+        <field name="res_model">ir.ui.view</field>
+        <field name="public" eval="True"/>
+    </record>
+    <record id="img_module_5" model="ir.attachment">
+        <field name="name">Module 5</field>
+        <field name="datas" type="base64" file="website_improvise/static/src/img/_svg/_modules/module-5.svg"/>
+        <field name="res_model">ir.ui.view</field>
+        <field name="public" eval="True"/>
+    </record>
+    <record id="img_module_6" model="ir.attachment">
+        <field name="name">Module 6</field>
+        <field name="datas" type="base64" file="website_improvise/static/src/img/_svg/_modules/module-6.svg"/>
+        <field name="res_model">ir.ui.view</field>
+        <field name="public" eval="True"/>
+    </record>
+    <record id="img_module_ados" model="ir.attachment">
+        <field name="name">Module fun</field>
+        <field name="datas" type="base64" file="website_improvise/static/src/img/_svg/_modules/module-fun.svg"/>
+        <field name="res_model">ir.ui.view</field>
+        <field name="public" eval="True"/>
+    </record>
+    <record id="img_module_improcoach" model="ir.attachment">
+        <field name="name">Module ImprCoach</field>
+        <field name="datas" type="base64" file="website_improvise/static/src/img/_svg/_modules/module-students.svg"/>
+        <field name="res_model">ir.ui.view</field>
+        <field name="public" eval="True"/>
+    </record>
+    <record id="img_module_thematique" model="ir.attachment">
+        <field name="name">Module Thématique</field>
+        <field name="datas" type="base64" file="website_improvise/static/src/img/_svg/_modules/module-students.svg"/>
+        <field name="res_model">ir.ui.view</field>
+        <field name="public" eval="True"/>
+    </record>
+    <record id="img_module_we" model="ir.attachment">
+        <field name="name">Module weekend</field>
+        <field name="datas" type="base64" file="website_improvise/static/src/img/_svg/_modules/module-weekend.svg"/>
+        <field name="res_model">ir.ui.view</field>
+        <field name="public" eval="True"/>
+    </record>
+    <record id="img_module_onstage" model="ir.attachment">
+        <field name="name">Module OnStage</field>
+        <field name="datas" type="base64" file="website_improvise/static/src/img/_svg/_modules/module-onstage.svg"/>
+        <field name="res_model">ir.ui.view</field>
+        <field name="public" eval="True"/>
+    </record>
+    <record id="img_module_summerweek" model="ir.attachment">
+        <field name="name">Module SummerWeek</field>
+        <field name="datas" type="base64" file="website_improvise/static/src/img/_svg/_modules/module-summerweek.svg"/>
+        <field name="res_model">ir.ui.view</field>
+        <field name="public" eval="True"/>
+    </record>
+    <record id="img_module_smiley" model="ir.attachment">
+        <field name="name">Module Smiley</field>
+        <field name="datas" type="base64" file="website_improvise/static/src/img/_svg/_modules/module-smiley.svg"/>
+        <field name="res_model">ir.ui.view</field>
+        <field name="public" eval="True"/>
+    </record>
+
+    <!-- icons -->
+    <record id="img_icons_calendar" model="ir.attachment">
+        <field name="name">Icon calendar</field>
+        <field name="datas" type="base64" file="website_improvise/static/src/img/_svg/_icons/calendar.svg"/>
+        <field name="res_model">ir.ui.view</field>
+        <field name="public" eval="True"/>
+    </record>
+    <record id="img_icons_double-smiley" model="ir.attachment">
+        <field name="name">Icon double smiley</field>
+        <field name="datas" type="base64" file="website_improvise/static/src/img/_svg/_icons/double-smiley.svg"/>
+        <field name="res_model">ir.ui.view</field>
+        <field name="public" eval="True"/>
+    </record>
+    <record id="img_icons_compas" model="ir.attachment">
+        <field name="name">Icon compas</field>
+        <field name="datas" type="base64" file="website_improvise/static/src/img/_svg/_icons/compas.svg"/>
+        <field name="res_model">ir.ui.view</field>
+        <field name="public" eval="True"/>
+    </record>
+    <record id="img_icons_mouse" model="ir.attachment">
+        <field name="name">Icon mouse</field>
+        <field name="datas" type="base64" file="website_improvise/static/src/img/_svg/_icons/mouse.svg"/>
+        <field name="res_model">ir.ui.view</field>
+        <field name="public" eval="True"/>
+    </record>
+    <record id="img_icons_smiley" model="ir.attachment">
+        <field name="name">Icon smiley</field>
+        <field name="datas" type="base64" file="website_improvise/static/src/img/_svg/_icons/smiley.svg"/>
+        <field name="res_model">ir.ui.view</field>
+        <field name="public" eval="True"/>
+    </record>
+    <record id="img_icons_watch" model="ir.attachment">
+        <field name="name">Icon watch</field>
+        <field name="datas" type="base64" file="website_improvise/static/src/img/_svg/_icons/watch.svg"/>
+        <field name="res_model">ir.ui.view</field>
+        <field name="public" eval="True"/>
+    </record>
+    <record id="img_icons_email" model="ir.attachment">
+        <field name="name">Icon email</field>
+        <field name="datas" type="base64" file="website_improvise/static/src/img/_svg/_icons/email.svg"/>
+        <field name="res_model">ir.ui.view</field>
+        <field name="public" eval="True"/>
+    </record>
+    <record id="img_icons_mobile" model="ir.attachment">
+        <field name="name">Icon mobile</field>
+        <field name="datas" type="base64" file="website_improvise/static/src/img/_svg/_icons/mobile.svg"/>
+        <field name="res_model">ir.ui.view</field>
+        <field name="public" eval="True"/>
+    </record>
+    <record id="img_icons_phone" model="ir.attachment">
+        <field name="name">Icon phone</field>
+        <field name="datas" type="base64" file="website_improvise/static/src/img/_svg/_icons/phone.svg"/>
+        <field name="res_model">ir.ui.view</field>
+        <field name="public" eval="True"/>
+    </record>
+    <record id="img_icons_euro" model="ir.attachment">
+        <field name="name">Icon euro</field>
+        <field name="datas" type="base64" file="website_improvise/static/src/img/_svg/_icons/euro.svg"/>
+        <field name="res_model">ir.ui.view</field>
+        <field name="public" eval="True"/>
+    </record>
+    <record id="img_icons_people" model="ir.attachment">
+        <field name="name">Icon people</field>
+        <field name="datas" type="base64" file="website_improvise/static/src/img/_svg/_icons/people.svg"/>
+        <field name="res_model">ir.ui.view</field>
+        <field name="public" eval="True"/>
+    </record>
+
+    <!-- Profiles -->
+    <record id="img_profile_1" model="ir.attachment">
+        <field name="name">Profile Ana</field>
+        <field name="datas" type="base64" file="website_improvise/static/src/img/_content/_profiles/ana.jpg"/>
+        <field name="res_model">ir.ui.view</field>
+        <field name="public" eval="True"/>
+    </record>
+    <record id="img_profile_2" model="ir.attachment">
+        <field name="name">Profile Anne</field>
+        <field name="datas" type="base64" file="website_improvise/static/src/img/_content/_profiles/anne.png"/>
+        <field name="res_model">ir.ui.view</field>
+        <field name="public" eval="True"/>
+    </record>
+    <record id="img_profile_3" model="ir.attachment">
+        <field name="name">Profile Rose</field>
+        <field name="datas" type="base64" file="website_improvise/static/src/img/_content/_profiles/rose.jpg"/>
+        <field name="res_model">ir.ui.view</field>
+        <field name="public" eval="True"/>
+    </record>
+    <record id="img_profile_4" model="ir.attachment">
+        <field name="name">Profile Sim</field>
+        <field name="datas" type="base64" file="website_improvise/static/src/img/_content/_profiles/sim.jpg"/>
+        <field name="res_model">ir.ui.view</field>
+        <field name="public" eval="True"/>
+    </record>
+    <record id="img_profile_5" model="ir.attachment">
+        <field name="name">Profile Steph</field>
+        <field name="datas" type="base64" file="website_improvise/static/src/img/_content/_profiles/steph.jpg"/>
+        <field name="res_model">ir.ui.view</field>
+        <field name="public" eval="True"/>
+    </record>
+
+    <!-- Testimonials -->
+    <record id="img_testimonial_1" model="ir.attachment">
+        <field name="name">Profile Emmanuel</field>
+        <field name="datas" type="base64" file="website_improvise/static/src/img/_content/_testimonials/emmanuel.jpg"/>
+        <field name="res_model">ir.ui.view</field>
+        <field name="public" eval="True"/>
+    </record>
+    <record id="img_testimonial_2" model="ir.attachment">
+        <field name="name">Profile Jess</field>
+        <field name="datas" type="base64" file="website_improvise/static/src/img/_content/_testimonials/jess.jpg"/>
+        <field name="res_model">ir.ui.view</field>
+        <field name="public" eval="True"/>
+    </record>
+    <record id="img_testimonial_3" model="ir.attachment">
+        <field name="name">Profile Laurie</field>
+        <field name="datas" type="base64" file="website_improvise/static/src/img/_content/_testimonials/laurie.jpg"/>
+        <field name="res_model">ir.ui.view</field>
+        <field name="public" eval="True"/>
+    </record>
+    <record id="img_testimonial_4" model="ir.attachment">
+        <field name="name">Profile Lucie</field>
+        <field name="datas" type="base64" file="website_improvise/static/src/img/_content/_testimonials/lucie.jpg"/>
+        <field name="res_model">ir.ui.view</field>
+        <field name="public" eval="True"/>
+    </record>
+    <record id="img_testimonial_5" model="ir.attachment">
+        <field name="name">Profile Mylen</field>
+        <field name="datas" type="base64" file="website_improvise/static/src/img/_content/_testimonials/mylen.jpg"/>
+        <field name="res_model">ir.ui.view</field>
+        <field name="public" eval="True"/>
+    </record>
+    <record id="img_testimonial_6" model="ir.attachment">
+        <field name="name">Profile Sandr</field>
+        <field name="datas" type="base64" file="website_improvise/static/src/img/_content/_testimonials/sandr.jpg"/>
+        <field name="res_model">ir.ui.view</field>
+        <field name="public" eval="True"/>
+    </record>
+
+    <!-- Team -->
+    <record id="img_team_alex" model="ir.attachment">
+        <field name="name">Alex</field>
+        <field name="datas" type="base64" file="website_improvise/static/src/img/_content/_team/alex-3-394x590.jpg"/>
+        <field name="res_model">ir.ui.view</field>
+        <field name="public" eval="True"/>
+    </record>
+    <record id="img_team_amael" model="ir.attachment">
+        <field name="name">Amael</field>
+        <field name="datas" type="base64" file="website_improvise/static/src/img/_content/_team/amael-1-394x590.jpg"/>
+        <field name="res_model">ir.ui.view</field>
+        <field name="public" eval="True"/>
+    </record>
+    <record id="img_team_chloe" model="ir.attachment">
+        <field name="name">Chloe</field>
+        <field name="datas" type="base64" file="website_improvise/static/src/img/_content/_team/chloe-394x590.jpg"/>
+        <field name="res_model">ir.ui.view</field>
+        <field name="public" eval="True"/>
+    </record>
+    <record id="img_team_jenny" model="ir.attachment">
+        <field name="name">Jenny</field>
+        <field name="datas" type="base64" file="website_improvise/static/src/img/_content/_team/jennypher-1-394x590.jpg"/>
+        <field name="res_model">ir.ui.view</field>
+        <field name="public" eval="True"/>
+    </record>
+    <record id="img_team_laura" model="ir.attachment">
+        <field name="name">Laura</field>
+        <field name="datas" type="base64" file="website_improvise/static/src/img/_content/_team/laura-1-394x590.jpg"/>
+        <field name="res_model">ir.ui.view</field>
+        <field name="public" eval="True"/>
+    </record>
+    <record id="img_team_laurent" model="ir.attachment">
+        <field name="name">Laurent</field>
+        <field name="datas" type="base64" file="website_improvise/static/src/img/_content/_team/laurent-2-394x590.jpg"/>
+        <field name="res_model">ir.ui.view</field>
+        <field name="public" eval="True"/>
+    </record>
+    <record id="img_team_sylvain" model="ir.attachment">
+        <field name="name">Sylvain</field>
+        <field name="datas" type="base64" file="website_improvise/static/src/img/_content/_team/photo-sylvain-good-394x590.png"/>
+        <field name="res_model">ir.ui.view</field>
+        <field name="public" eval="True"/>
+    </record>
+    <record id="img_team_sacha" model="ir.attachment">
+        <field name="name">Sacha</field>
+        <field name="datas" type="base64" file="website_improvise/static/src/img/_content/_team/sacha-394x590.jpg"/>
+        <field name="res_model">ir.ui.view</field>
+        <field name="public" eval="True"/>
+    </record>
+    <record id="img_team_tom" model="ir.attachment">
+        <field name="name">Tom</field>
+        <field name="datas" type="base64" file="website_improvise/static/src/img/_content/_team/tom-1-394x590.jpg"/>
+        <field name="res_model">ir.ui.view</field>
+        <field name="public" eval="True"/>
+    </record>
+
+    <!-- Content -->
+    <record id="img_home_impro" model="ir.attachment">
+        <field name="name">Home Impro</field>
+        <field name="datas" type="base64" file="website_improvise/static/src/img/_content/home-impro.jpg"/>
+        <field name="res_model">ir.ui.view</field>
+        <field name="public" eval="True"/>
+    </record>
+    <record id="img_ecole" model="ir.attachment">
+        <field name="name">Photo ecole</field>
+        <field name="datas" type="base64" file="website_improvise/static/src/img/_content/ecole.jpg"/>
+        <field name="res_model">ir.ui.view</field>
+        <field name="public" eval="True"/>
+    </record>
+    <record id="img_scan" model="ir.attachment">
+        <field name="name">Scan article</field>
+        <field name="datas" type="base64" file="website_improvise/static/src/img/_content/scan-article-journal.jpg"/>
+        <field name="res_model">ir.ui.view</field>
+        <field name="public" eval="True"/>
+    </record>
+    <record id="img_filter_arrow" model="ir.attachment">
+        <field name="name">Filter arrow</field>
+        <field name="datas" type="base64" file="website_improvise/static/src/img/_content/filter-arrow.png"/>
+        <field name="res_model">ir.ui.view</field>
+        <field name="public" eval="True"/>
+    </record>
+
+    <!-- About -->
+    <record id="img_about_impro" model="ir.attachment">
+        <field name="name">About Impro</field>
+        <field name="datas" type="base64" file="website_improvise/static/src/img/_content/about-info2x-600x550.jpg"/>
+        <field name="res_model">ir.ui.view</field>
+        <field name="public" eval="True"/>
+    </record>
+    <record id="img_about_slider_1" model="ir.attachment">
+        <field name="name">About Slider 1</field>
+        <field name="datas" type="base64" file="website_improvise/static/src/img/_content/commu-12x-600x550.jpg"/>
+        <field name="res_model">ir.ui.view</field>
+        <field name="public" eval="True"/>
+    </record>
+    <record id="img_about_slider_2" model="ir.attachment">
+        <field name="name">About Slider 2</field>
+        <field name="datas" type="base64" file="website_improvise/static/src/img/_content/commu-22x-600x550.jpg"/>
+        <field name="res_model">ir.ui.view</field>
+        <field name="public" eval="True"/>
+    </record>
+    <record id="img_about_slider_3" model="ir.attachment">
+        <field name="name">About Slider 3</field>
+        <field name="datas" type="base64" file="website_improvise/static/src/img/_content/commu-32x-600x550.jpg"/>
+        <field name="res_model">ir.ui.view</field>
+        <field name="public" eval="True"/>
+    </record>
+    <record id="img_about_slider_4" model="ir.attachment">
+        <field name="name">About Slider 4</field>
+        <field name="datas" type="base64" file="website_improvise/static/src/img/_content/commu-42x-600x550.jpg"/>
+        <field name="res_model">ir.ui.view</field>
+        <field name="public" eval="True"/>
+    </record>
+    <record id="img_about_banner" model="ir.attachment">
+        <field name="name">About Banner</field>
+        <field name="datas" type="base64" file="website_improvise/static/src/img/_content/about-banner.png"/>
+        <field name="res_model">ir.ui.view</field>
+        <field name="public" eval="True"/>
+    </record>
+
+</odoo>

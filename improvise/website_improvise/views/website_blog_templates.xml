@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Blog Posts Listing -->
+    <!-- ======================================= -->
+
+    <template id="blog_post_short" inherit_id="website_blog.blog_post_short" name="Improvise - Blog Posts">
+        <!-- Remove search -->
+        <xpath expr="//*[@t-call='website_blog.blogs_nav']" position="replace" />
+
+        <!-- More padding on container -->
+        <xpath expr="//*[@id='o_wblog_index_content']/div" position="attributes">
+            <attribute name="class" remove="py-4" add="py-5" separator=" " />
+        </xpath>
+
+    </template>
+
+    <!-- Cover image -->
+    <template id="post_cover_image" inherit_id="website_blog.post_cover_image" name="Improvise - Blog Posts Heading">
+        
+        <!-- Remove Author -->
+        <xpath expr="//*[@t-call='website_blog.post_author']" position="replace" />
+
+        <!-- Decortative icon -->
+        <xpath expr="//a" position="inside">
+            <div class="x_blog_read_icon position-absolute top-0 left-0 w-100 h-100 x_opacity_0 rounded bg-o-color-3">
+                <img src="/web/image/website_improvise.img_read" class="position-absolute top-50 start-50 translate-middle o_animate" width="100" alt="Picto Read More" />
+            </div>    
+        </xpath>
+
+    </template>
+
+    <!-- Remove Post infos -->
+    <template id="post_info" inherit_id="website_blog.post_info" name="Improvise - Blog Post Infos">
+
+        <xpath expr="//*[hasclass('d-flex')]" position="replace" />
+
+    </template>
+
+    <!-- Modify Post Headings -->
+    <template id="post_heading" inherit_id="website_blog.post_heading" name="Improvise - Blog Post Heading">
+
+        <xpath expr="//a" position="replace">
+            <a t-attf-href="/blog/#{slug(blog_post.blog_id)}/#{slug(blog_post)}" t-attf-class="d-block text-reset text-decoration-none o_blog_post_title my-0 #{'h3' if opt_blog_list_view else ('h5' if opt_blog_readable else 'h6')}">
+                <p class="h6 x_font_family-content x_weight_300 x_opacity_6 pt-2 mb-2"><time t-field="blog_post.post_date" class="text-nowrap" t-options="{'widget': 'datetime', 'date_only': 'true', 'format': 'medium'}"/></p>
+                <h2 class="h5 x_font_family-content mb-3" t-field="blog_post.name">Untitled Post</h2>
+            </a>
+        </xpath>
+        <xpath expr="//a" position="after">
+            <p class="lead text-start"><a t-attf-href="/blog/#{slug(blog_post.blog_id)}/#{slug(blog_post)}"><font class="text-o-color-3" style="font-size: 14px;">Lire la suite</font></a></p>
+        </xpath>
+
+    </template>
+
+    <!-- Remove Teaser -->
+    <template id="post_teaser" inherit_id="website_blog.post_teaser" name="Improvise - Blog Post Teaser">
+        <xpath expr="//a" position="replace" />
+    </template>
+
+    <!-- Top Banner -->
+    <template id="opt_blog_cover_post_fullwidth_design" inherit_id="website_blog.opt_blog_cover_post_fullwidth_design" name="Improvise - Blog Posts Top Cover">
+
+        <xpath expr="//*[@t-elif='blog']" position="replace">
+            <span t-elif="blog" t-att-title="blog.name" class="text-white text-decoration-none">
+                <div class="s_allow_columns o_container_small">
+                    <h1 t-field="blog.name" id="o_wblog_post_name" placeholder="Blog Title" class="h2" />
+                    <p t-field="blog.subtitle" id="o_wblog_post_subtitle" placeholder="Blog Subtitle" />
+                </div>
+            </span>
+        </xpath>
+
+    </template>
+
+    <!-- Single Post -->
+    <!-- ======================================= -->
+
+    <!-- Modify breadcrumb -->
+    <template id="post_breadcrumbs" inherit_id="website_blog.post_breadcrumbs" name="Improvise - Breadcrumbs">
+        <xpath expr="//nav" position="replace">
+            <div class="pt-4 pb-5">
+                <a href="/blog"><i class="fa fa-long-arrow-left me-3"></i><span>Retour aux articles</span></a>
+            </div>  
+        </xpath>
+    </template>
+
+</odoo>

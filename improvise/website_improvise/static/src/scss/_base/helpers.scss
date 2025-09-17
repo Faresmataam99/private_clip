@@ -1,0 +1,49 @@
+// Divide spacing on mobile
+@include media-breakpoint-down(sm) {
+  @for $i from 0 through (256 / 8) {
+      @include o-vspacing($i * 8, 0.5); 
+  }
+}
+// opacity
+@for $i from 0 through 10 {
+  .x_opacity_#{$i} {
+    opacity: 0.1 * $i !important;
+  }
+}
+//index
+@for $i from 1 through 10 {
+  .x_index_#{$i} {
+    z-index: $i;
+  }
+}
+.x_index_negative {
+  z-index: -1;   
+}
+// font weight
+@for $i from 1 through 9 {
+  .x_weight_#{$i * 100} {
+    font-weight: $i * 100;
+  }
+}
+// letter spacing
+@for $i from 1 through 10 {
+  .x_spacing_#{$i} {
+    letter-spacing: 1px * $i !important;
+  }
+}
+// line height
+@for $i from 1 through 10 {
+  .x_height_#{$i} {
+    line-height: 0.5 * $i !important;
+  }
+}
+
+$transition: all 0.3s ease;
+
+//font family
+.x_font_family-heading {
+  font-family: $headings-font-family;
+}
+.x_font_family-content {
+  font-family: $font-family-base;
+}

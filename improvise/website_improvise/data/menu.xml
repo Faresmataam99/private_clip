@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- REMOVE NAV ITEMS -->
+    <!-- ======================================= -->
+
+    <!-- Contact us -->
+    <delete model="website.menu" search="[('url','in', ['/', '/contactus']), ('website_id', '=', 1)]"/>
+
+    <!-- Shop -->
+    <delete model="website.menu" search="[('url','in', ['/', '/shop']), ('website_id', '=', 1)]"/>
+    
+    <!-- Events -->
+    <delete model="website.menu" search="[('url','in', ['/', '/event']), ('website_id', '=', 1)]"/>
+    
+    <!-- Blog -->
+    <delete model="website.menu" search="[('url','in', ['/', '/blog']), ('website_id', '=', 1)]"/>
+
+    <!-- ADD NAV ITEMS -->
+    <!-- ======================================= -->
+
+    <!-- Homepage -->
+    <record id="menu_home" model="website.menu">
+        <field name="name">Accueil</field>
+        <field name="url">/</field>
+        <field name="parent_id" search="[
+            ('url', '=', '/default-main-menu'),
+            ('website_id', '=', 1)]"/>
+        <field name="website_id">1</field>
+        <field name="sequence" type="int">1</field>
+    </record>
+
+    <!-- About -->
+    <record id="menu_about" model="website.menu">
+        <field name="name">À propos</field>
+        <field name="url">/a-propos</field>
+        <field name="parent_id" search="[
+            ('url', '=', '/default-main-menu'),
+            ('website_id', '=', 1)]"/>
+        <field name="website_id">1</field>
+        <field name="sequence" type="int">2</field>
+    </record>
+
+    <!-- Events -->
+    <record id="menu_event" model="website.menu">
+        <field name="name">Nos cours</field>
+        <field name="url">/event</field>
+        <field name="parent_id" search="[
+            ('url', '=', '/default-main-menu'),
+            ('website_id', '=', 1)]"/>
+        <field name="website_id">1</field>
+        <field name="sequence" type="int">3</field>
+    </record>
+
+    <!-- Ecoles et Associations-->
+    <record id="menu_ecoles" model="website.menu">
+        <field name="name">Écoles &amp; Associations</field>
+        <field name="url">/ecoles-associations</field>
+        <field name="parent_id" search="[
+            ('url', '=', '/default-main-menu'),
+            ('website_id', '=', 1)]"/>
+        <field name="website_id">1</field>
+        <field name="sequence" type="int">4</field>
+    </record>
+
+    <!-- Communauté -->
+    <record id="menu_community" model="website.menu">
+        <field name="name">Communauté</field>
+        <field name="url">/communautaire</field>
+        <field name="parent_id" search="[
+            ('url', '=', '/default-main-menu'),
+            ('website_id', '=', 1)]"/>
+        <field name="website_id">1</field>
+        <field name="sequence" type="int">5</field>
+    </record>
+
+    <!-- Testimonials -->
+    <record id="menu_testimonial" model="website.menu">
+        <field name="name">Témoignages</field>
+        <field name="url">/temoignages</field>
+        <field name="parent_id" search="[
+            ('url', '=', '/default-main-menu'),
+            ('website_id', '=', 1)]"/>
+        <field name="website_id">1</field>
+        <field name="sequence" type="int">6</field>
+    </record>
+
+    <!-- Contact -->
+    <record id="menu_contact" model="website.menu">
+        <field name="name">Contact</field>
+        <field name="url">/contact</field>
+        <field name="parent_id" search="[
+            ('url', '=', '/default-main-menu'),
+            ('website_id', '=', 1)]"/>
+        <field name="website_id">1</field>
+        <field name="sequence" type="int">7</field>
+    </record>
+
+</odoo>

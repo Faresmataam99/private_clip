@@ -1,0 +1,467 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Cutom Header o_header_affixed-->
+    <record id="header" model="ir.ui.view">
+        <field name="name">improvise</field>
+        <field name="type">qweb</field>
+        <field name="key">website_improvise.header</field>
+        <field name="inherit_id" ref="website.layout" />
+        <field name="mode">extension</field>
+        <field name="arch" type="xml">
+            <xpath expr="//header//nav" position="replace">
+                <t t-call="website.navbar">
+                    <t t-set="_navbar_classes" t-valuef="d-none d-lg-block shadow-sm" />
+
+                    <div id="o_main_nav" class="o_main_nav container-fluid pt-2 pb-2">
+                        <!-- Brand -->
+                        <t t-call="website.placeholder_header_brand">
+                            <t t-set="_link_class" t-valuef="me-4" />
+                        </t>
+                        <!-- Navbar -->
+                        <t t-call="website.navbar_nav">
+                            <t t-set="_nav_class" t-valuef="ms-auto me-auto" />
+
+                            <!-- Menu -->
+                            <t t-foreach="website.menu_id.child_id" t-as="submenu">
+                                <t t-call="website.submenu">
+                                    <t t-set="item_class" t-valuef="nav-item text-uppercase" />
+                                    <t t-set="link_class" t-valuef="nav-link x_spacing_2" />
+                                </t>
+                            </t>
+                        </t>
+                        <!-- Extra elements -->
+                        <ul
+                            class="navbar-nav align-items-center gap-2 flex-shrink-0 justify-content-end ps-3">
+                            <!-- Language Selector -->
+                            <t t-call="website.placeholder_header_language_selector">
+                                <t t-set="_btn_class" t-valuef="btn-outline-secondary border-0" />
+                                <t t-set="_txt_class" t-valuef="small" />
+                                <t t-set="_dropdown_menu_class" t-valuef="dropdown-menu-end" />
+                            </t>
+                            <!-- Sign In -->
+                            <t t-call="portal.placeholder_user_sign_in">
+                                <t t-set="_item_class" t-valuef="nav-item ms-lg-auto" />
+                                <t t-set="_link_class" t-valuef="nav-link fw-bold" />
+                            </t>
+                            <!-- User Dropdown -->
+                            <t t-call="portal.user_dropdown">
+                                <t t-set="_user_name" t-value="true" />
+                                <t t-set="_item_class"
+                                    t-valuef="nav-item dropdown ms-lg-auto text-white" />
+                                <t t-set="_link_class" t-valuef="nav-link fw-bold text-white" />
+                            </t>
+                            <!-- Cart -->
+                            <t t-call="website_sale.header_cart_link">
+                                <t t-set="_icon" t-value="True" />
+                                <t t-set="_link_class"
+                                    t-value="'o_navlink_background btn position-relative rounded-circle p-1 text-center text-white text-reset'" />
+                                <t t-set="_badge_class"
+                                    t-value="'position-absolute top-0 end-0 mt-n1 me-n1 rounded-pill p-1'" />
+                            </t>
+                            <!-- Call To Action -->
+                            <div class="oe_structure oe_structure_solo ms-auto me-0  ms-lg-4">
+                                <section class="s_text_block" data-snippet="s_text_block"
+                                    data-name="Text">
+                                    <div class="container">
+                                        <a href="/event"
+                                            class="btn btn-primary btn_cta x_spacing_2 text-uppercase">Nos
+                                            cours</a>
+                                    </div>
+                                </section>
+                            </div>
+                        </ul>
+                    </div>
+                </t>
+                <t t-call="website.template_header_mobile" />
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Mobile Header: bigger burger -->
+    <template id="template_header_mobile" inherit_id="website.template_header_mobile"
+        name="Template Header Mobile">
+        <xpath expr="//*[hasclass('o_header_mobile_buttons_wrap')]//button" position="replace">
+            <button
+                class="nav-link btn me-auto p-2 o_not_editable"
+                type="button"
+                data-bs-toggle="offcanvas"
+                data-bs-target="#top_menu_collapse_mobile"
+                aria-controls="top_menu_collapse_mobile"
+                aria-expanded="false"
+                aria-label="Toggle navigation"
+                style="font-size: 1.2rem !important;"
+            >
+                <span class="navbar-toggler-icon" />
+            </button>
+        </xpath>
+    </template>
+    <!-- Modify Cart Icon -->
+    <template id="header_cart_link" inherit_id="website_sale.header_cart_link"
+        name="Header Cart Link">
+        <xpath expr="//a" position="replace">
+            <a href="/shop/cart" t-attf-class="o_navlink_background #{_link_class}"
+                aria-label="eCommerce cart">
+                <div t-attf-class="#{_icon_wrap_class}">
+                    <i t-if="_icon" class="fa fa-shopping-cart fa-stack text-white" />
+                    <sup
+                        t-attf-class="my_cart_quantity badge text-bg-primary p-1 #{_badge_class} #{'d-none' if (website_sale_cart_quantity == 0) else ''}"
+                        t-esc="website_sale_cart_quantity"
+                        t-att-data-order-id="request.session.get('sale_order_id', '')" />
+                </div>
+                <span t-if="_text" t-attf-class="#{_text_class}">My Cart</span>
+            </a>
+        </xpath>
+    </template>
+
+    <!-- Custom Footer -->
+    <record id="website_improvise.footer" model="ir.ui.view">
+        <field name="inherit_id" ref="website.layout" />
+        <field name="key">website_improvise.footer</field>
+        <field name="mode">extension</field>
+        <field name="name">improvise</field>
+        <field name="type">qweb</field>
+        <field name="arch" type="xml">
+
+            <xpath expr="//div[@id='footer']" position="replace">
+                <div id="footer" class="oe_structure oe_structure_solo" t-ignore="true"
+                    t-if="not no_footer">
+
+                    <section class="s_text_block pt80" data-snippet="s_text_block" data-name="Text">
+
+                        <div class="container">
+                            <div class="row">
+
+                                <div class="col-12 col-md-3 col-xl-2 pb40 pe-5">
+                                    <a href="/">
+                                        <img src="/website_improvise/static/src/img/logo-small.svg"
+                                            class="img img-fluid x_footer_logo" alt="Logo improvise"
+                                            width="82" />
+                                    </a>
+                                </div>
+
+                                <div class="col-6 col-md-3 col-xl-3 mb-4">
+                                    <h5 class="mb-3 x_weight_400 x_spacing_2 x_font_family-content">
+                                        <span style="font-size: 16px;">CONTACTEZ-NOUS</span>
+                                    </h5>
+                                    <div class="row">
+                                        <div class="col-12 col-xl-6">
+                                            <ul class="list-unstyled x_weight_200 x_opacity_7">
+                                                <li class="mb-1">
+                                                    <span style="font-size: 13px;">
+                                                        <a
+                                                            href="https://goo.gl/maps/zUCHHwiRUSGdUJrTA"
+                                                            target="_blank">Improvise! ASBL<br />Rue
+                                                            des Fories 1 / 54<br />4020 Liège</a>
+                                                    </span>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                        <div class="col-12 col-xl-6">
+                                            <ul class="list-unstyled x_weight_200 x_opacity_7">
+                                                <li class="mb-1">
+                                                    <span style="font-size: 13px;">
+                                                        <a href="mailto:info@improvise.be">
+                                                            info@improvise.be</a>
+                                                    </span>
+                                                </li>
+                                                <li class="mb-1">
+                                                    <span style="font-size: 13px;">
+                                                        <a href="tel:0032471127252">+32 471127252</a>
+                                                    </span>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                    <!--social-->
+                                    <div class="s_social_media o_not_editable text-start"
+                                        data-snippet="s_social_media" data-name="Social Media">
+                                        <h4 class="s_social_media_title d-none">Social Media</h4>
+                                        <a href="/website/social/facebook"
+                                            class="s_social_media_facebook" target="_blank">
+                                            <i class="fa fa-facebook m-1 text-white" />
+                                        </a>
+                                        <a href="/website/social/instagram"
+                                            class="s_social_media_instagram" target="_blank">
+                                            <i class="fa fa-instagram m-1 text-white" />
+                                        </a>
+                                        <a href="/website/social/youtube"
+                                            class="s_social_media_youtube" target="_blank">
+                                            <i class="fa fa-youtube m-1 text-white" />
+                                        </a>
+                                        <a href="/website/social/linkedin"
+                                            class="s_social_media_linkedin" target="_blank">
+                                            <i class="fa fa-linkedin m-1 text-white" />
+                                        </a>
+                                    </div>
+                                    <br />
+                                    <p class="lead text-start">
+                                        <a href="/contact">
+                                            <font class="text-o-color-3"><span
+                                                    class="fa fa-plus me-3" contenteditable="false" />Entre
+                                                en contact avec nous</font>
+                                        </a>
+                                        <br />
+                                    </p>
+                                </div>
+
+                                <div class="col-6 col-md-3 col-xl-3 mb-4">
+                                    <h5 class="mb-3 x_weight_400 x_spacing_2 x_font_family-content">
+                                        <span style="font-size: 16px;">NAVIGATION</span>
+                                    </h5>
+                                    <ul class="list-unstyled x_weight_200 x_opacity_7">
+                                        <li class="mb-1">
+                                            <span style="font-size: 13px;">
+                                                <a href="/">Accueil</a>
+                                            </span>
+                                        </li>
+                                        <li class="mb-1">
+                                            <span style="font-size: 13px;">
+                                                <a href="/event">Ateliers</a>
+                                            </span>
+                                        </li>
+                                        <li class="mb-1">
+                                            <span style="font-size: 13px;">
+                                                <a href="/a-propos">Qui sommes-nous ?</a>
+                                            </span>
+                                        </li>
+                                        <li class="mb-1">
+                                            <span style="font-size: 13px;">
+                                                <a href="/temoignages">Témoignages</a>
+                                            </span>
+                                        </li>
+                                        <li class="mb-1">
+                                            <span style="font-size: 13px;">
+                                                <a href="/blog">Blog</a>
+                                            </span>
+                                        </li>
+                                        <li class="mb-1">
+                                            <span style="font-size: 13px;">
+                                                <a href="/contact">Contact</a>
+                                            </span>
+                                        </li>
+                                        <li class="mb-1">
+                                            <span style="font-size: 13px;">
+                                                <a href="/event">Nos spectacles</a>
+                                            </span>
+                                        </li>
+                                        <li class="mb-1">
+                                            <span style="font-size: 13px;">
+                                                <a href="/my/home">Votre compte client</a>
+                                            </span>
+                                        </li>
+                                        <li class="mb-1">
+                                            <span style="font-size: 13px;">
+                                                <a href="/event">Cours de théâtre à Liège</a>
+                                            </span>
+                                        </li>
+                                        <li class="mb-1">
+                                            <span style="font-size: 13px;">
+                                                <a href="/event">Cours de théâtre à Louvain-la-Neuve</a>
+                                            </span>
+                                        </li>
+                                        <li class="mb-1">
+                                            <span style="font-size: 13px;">
+                                                <a href="/event">Cours de théâtre à Namur</a>
+                                            </span>
+                                        </li>
+                                        <li class="mb-1">
+                                            <span style="font-size: 13px;">
+                                                <a href="/event">Cours de théâtre à Bruxelles</a>
+                                            </span>
+                                        </li>
+                                        <li class="mb-1">
+                                            <span style="font-size: 13px;">
+                                                <a href="/event">Cours de théâtre à Charleroi</a>
+                                            </span>
+                                        </li>
+                                    </ul>
+                                </div>
+                                <div class="col-6 col-md-3 col-xl-4 mb-4">
+                                    <h5 class="mb-3 x_weight_400 x_spacing_2 x_font_family-content">
+                                        <span style="font-size: 16px;">NOS COURS D'IMPRO ET DE
+                                            THÉÂTRE</span>
+                                    </h5>
+                                    <ul class="list-unstyled x_weight_200 x_opacity_7">
+                                        <li class="mb-1">
+                                            <span style="font-size: 13px;">
+                                                <a href="/event">Liège</a>
+                                            </span>
+                                        </li>
+                                        <li class="mb-1">
+                                            <span style="font-size: 13px;">
+                                                <a href="/event">Bruxelles</a>
+                                            </span>
+                                        </li>
+                                        <li class="mb-1">
+                                            <span style="font-size: 13px;">
+                                                <a href="/event">Namur</a>
+                                            </span>
+                                        </li>
+                                        <li class="mb-1">
+                                            <span style="font-size: 13px;">
+                                                <a href="/event">Charleroi</a>
+                                            </span>
+                                        </li>
+                                        <li class="mb-1">
+                                            <span style="font-size: 13px;">
+                                                <a href="/event">Louvain-la-Neuve</a>
+                                            </span>
+                                        </li>
+                                        <li class="mb-1">
+                                            <span style="font-size: 13px;">
+                                                <a href="/event">Ciney</a>
+                                            </span>
+                                        </li>
+                                        <li class="mb-1">
+                                            <span style="font-size: 13px;">
+                                                <a href="/event">Waremme</a>
+                                            </span>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                    </section>
+
+                    <!-- Sponsors -->
+                    <section
+                        class="s_references pt32 pb32 o_colored_level o_cc o_cc5 o_we_force_no_transition"
+                        data-snippet="s_references" data-name="References">
+                        <div class="container">
+                            <div
+                                class="row o_we_force_no_transition align-items-center justify-content-center">
+                                <div class="col-6 col-lg-auto pt16 pb16 o_colored_level">
+                                    <a href="https://www.laconfrerire.be/" target="_blank">
+                                        <img src="/web/image/website_improvise.img_sponsor_2"
+                                            class="img img-fluid mx-auto"
+                                            alt="Sponsor La Confrérire" />
+                                    </a>
+                                </div>
+                                <div class="col-6 col-lg-auto px-4 pt16 pb16 o_colored_level">
+                                    <a href="https://takotak.be/" target="_blank">
+                                        <img src="/web/image/website_improvise.img_sponsor_4"
+                                            class="img img-fluid mx-auto" alt="Sponsor Takotak" />
+                                    </a>
+                                </div>
+                                <div class="col-6 col-lg-auto px-4 pt16 pb16 o_colored_level">
+                                    <a href="https://www.uliege.be/cms/c_8699436/fr/uliege"
+                                        target="_blank">
+                                        <img src="/web/image/website_improvise.img_sponsor_5"
+                                            class="img img-fluid mx-auto"
+                                            alt="Sponsor Université Liège" />
+                                    </a>
+                                </div>
+                                <div class="col-6 col-lg-auto px-4 pt16 pb16 o_colored_level">
+                                    <a href="https://www.valheureux.be/" target="_blank">
+                                        <img src="/web/image/website_improvise.img_sponsor_6"
+                                            class="img img-fluid mx-auto" alt="Sponsor Val'Heureux" />
+                                    </a>
+                                </div>
+                                <div class="col-6 col-lg-auto px-4 pt16 pb16 o_colored_level">
+                                    <a href="https://www.provincedeliege.be/fr" target="_blank">
+                                        <img src="/web/image/website_improvise.img_sponsor_3"
+                                            class="img img-fluid mx-auto"
+                                            alt="Sponsor Province de Liège" />
+                                    </a>
+                                </div>
+                                <div class="col-6 col-lg-auto px-4 pt16 pb16 o_colored_level">
+                                    <a href="https://www.facebook.com/jphec/" target="_blank">
+                                        <img src="/web/image/website_improvise.img_sponsor_1"
+                                            class="img img-fluid mx-auto" alt="Sponsor JPHEC" />
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Legal -->
+                    <section class="s_text_block pt40 pb50" data-snippet="s_text_block"
+                        data-name="Text">
+                        <div class="container">
+                            <div class="row align-items-center justify-content-lg-between">
+                                <div class="col-12 col-lg-auto pe-5">
+                                    <p class="x_opacity_7">
+                                        <span style="font-size: 13px;">©2023 Tous droits réservés</span>
+                                    </p>
+                                </div>
+                                <div class="col-12 col-lg-auto  pe-5">
+                                    <ul
+                                        class="list-unstyled d-flex flex-direction-row x_weight_200 x_opacity_7">
+                                        <li class="me-3">
+                                            <span style="font-size: 13px;">
+                                                <a href="/#">Mentions légales</a>
+                                            </span>
+                                        </li>
+                                        <li class="me-3">
+                                            <span style="font-size: 13px;">
+                                                <a href="/#">CGV</a>
+                                            </span>
+                                        </li>
+                                        <li>
+                                            <span style="font-size: 13px;">
+                                                <a href="/#">Politique de confidentialité</a>
+                                            </span>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+
+                </div>
+            </xpath>
+
+        </field>
+    </record>
+
+    <!-- Cover for the Blog -->
+    <template id="record_cover" inherit_id="website.record_cover" name="Improvise - Cover">
+        <xpath expr="//*[@t-att-data-name='display_opt_name or default_cover_name']"
+            position="attributes">
+            <attribute name="t-attf-class"
+                remove="#{_cp.get('background_color_class')} #{additionnal_classes}"
+                add="o_wblog_post_page_cover o_record_has_cover cover_auto o_cc5 text-center"
+                separator=" " />
+        </xpath>
+    </template>
+
+    <!-- Order confirmation -->
+    <template id="confirmation" inherit_id="website_sale.confirmation"
+        name="Improvise - Order Confirmation">
+        <xpath expr="//*[hasclass('card')]" position="replace" />
+    </template>
+
+    <template id="checkout_layout" inherit_id="website_sale.checkout_layout"
+        name="Improvise - Checkout Layout">
+        <xpath expr="//td[contains(@t-attf-class, 'td-img')]" position="replace" />
+        <xpath expr="//td[contains(@t-attf-class, 'td-product_name')]" position="attributes">
+            <attribute name="colspan" add="2" separator=" " />
+            <attribute name="t-attf-class" add="ps-0" separator=" " />
+        </xpath>
+    </template>
+    <template id="total" inherit_id="website_sale.total" name="Improvise - Cart total">
+        <xpath expr="//tr[@id='order_total_untaxed']" position="attributes">
+            <attribute name="class" add="d-none" separator=" " />
+        </xpath>
+        <xpath expr="//tr[@id='order_total_taxes']" position="attributes">
+            <attribute name="class" add="d-none" separator=" " />
+        </xpath>
+        <xpath expr="//div[@id='cart_total']" position="attributes">
+            <attribute name="t-attf-class" add="border-0" />
+        </xpath>
+        <xpath expr="//tr[@id='order_total']" position="attributes">
+            <attribute name="class" remove="border-top" separator=" " />
+        </xpath>
+    </template>
+
+    <!-- Remove product image in cart -->
+    <!-- <template id="cart_lines" inherit_id="website_sale.cart_lines" name="Improvise - Shopping
+    Cart Lines">
+        <xpath expr="//div[@id='cart_products']//*[@t-field='line.product_id.image_128']"
+    position="replace" />
+    </template> -->
+
+</odoo>

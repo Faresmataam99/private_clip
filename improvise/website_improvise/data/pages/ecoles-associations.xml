@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+
+    <!-- Ecoles & Associations -->
+    <record id="website_improvise.ecoles_associations" model="website.page">
+        <field name="is_published" eval="True" />
+        <field name="key">website_improvise.ecoles_associations</field>
+        <field name="name">Ecoles et Associations</field>
+        <field name="type">qweb</field>
+        <field name="url">/ecoles-associations</field>
+        <field name="website_id">1</field>
+        <field name="header_overlay" eval="False"/>
+        <field name="arch" type="xml">
+            <t name="Ecoles et Associations" t-name="website_improvise.ecoles_associations">
+                <t t-call="website.layout">
+
+                    <!-- Content -->
+                    <div id="wrap" class="oe_structure">
+
+                        <!-- Title -->
+                        <section class="s_title pt64 pb64 o_colored_level o_cc o_cc5" data-vcss="001" data-snippet="s_title" data-name="Titre">
+                            <div class="s_allow_columns o_container_small">
+                                <h1 class="text-center h2">Cours d'improvisation pour les écoles et les associations avec l'ASBL Improvise!</h1>
+                                <p class="text-center">Nous pensons que pour s'épanouir dans notre société, les compétences techniques ne suffisent pas. L'acquisition de compétences comportementales, sociales et en communication - aussi appelées soft skills - est essentielle.</p>
+                            </div>
+                        </section>
+
+                        <section class="s_text_block pb40 o_colored_level pt80" data-snippet="s_text_block" data-name="Text" style="background-image: none;">
+                            <div class="s_allow_columns o_container_small">
+                                <p class="o_default_snippet_text">
+                                    <img src="/web/image/website_improvise.img_ecole" alt="Photo école" class="img img-fluid o_we_custom_image rounded"/>
+                                </p>
+                                <h2 class="o_default_snippet_text">L'improvisation au programme de votre établissement</h2>
+                                <p>L'improvisation est un art ludique et collaboratif. Nous sommes convaincus qu'il s'agit d'un excellent moyen pédagogique pour acquérir les compétences nécessaires à l'épanouissement dans la société.</p>
+                                <p>Via <strong>nos ateliers</strong>, nous travaillons par exemple :</p>
+                                <ul>
+                                    <li>La bienveillance envers les autres et vis-à-vis de soi</li>
+                                    <li>La collaboration</li>
+                                    <li>Le rapport à l'échec</li>
+                                    <li>La prise de parole en public</li>
+                                    <li>La créativité</li>
+                                    <li>La gestion du stress</li>
+                                    <li>La confiance en soi</li>
+                                </ul>
+                                <br/>
+                                <p class="o_default_snippet_text">
+                                    <img src="/web/image/website_improvise.img_scan" alt="Scan article journal" class="img img-fluid o_we_custom_image rounded"/>
+                                </p>
+                                <p>Nous proposons également <strong>des spectacles improvisés</strong> sur mesure avec la troupe d'improvisation La Confrérire.</p>
+                                <p>N'hésite pas à nous <a href="/contact">contacter</a> pour nous parler de ton <strong>projet</strong>, ou pour qu'on le construise ensemble.</p>
+                                <p>Si tu souhaites intégrer l'impro dans ton école (cours et/ou spectacles), tu peux télécharger notre dossier pour avoir plus d'infos.</p>
+
+                            </div>
+                        </section>
+
+                        <!-- Form -->
+                        <section class="s_website_form o_colored_level pt0 pb56" data-vcss="001" data-snippet="s_website_form" data-name="Formulaire" style="background-image: none;">
+                            <div class="o_container_small">
+                                <form action="/website/form/" method="post" enctype="multipart/form-data" class="o_mark_required" data-mark="*" data-pre-fill="true" data-success-mode="redirect" data-success-page="/ecoles-associations-dossier" data-model_name="mailing.contact">
+                                    <div class="s_website_form_rows row s_col_no_bgcolor">
+                                        
+                                        <div data-visibility-condition="" data-visibility-between="" class="s_website_form_field mb-3 col-12 s_website_form_required" data-type="char" data-name="Field">                                
+                                            <label class="s_website_form_label" style="width: 200px" for="o8jb3res3ly">
+                                                <span class="s_website_form_label_content">Votre nom</span>
+                                                <span class="s_website_form_mark"> *</span>
+                                            </label>
+                                            <input type="text" class="form-control s_website_form_input" name="name" required="1" value="" placeholder="" id="o8jb3res3ly" data-fill-with="undefined"/>
+                                        </div>
+
+                                        <div data-visibility-condition="" data-visibility-between="" class="s_website_form_field mb-3 col-12 s_website_form_required col-lg-12" data-type="email" data-name="Field">
+                                            <label class="s_website_form_label " style="width: 200px" for="omvigjyta6q">                                         
+                                                <span class="s_website_form_label_content">Votre email</span>
+                                                <span class="s_website_form_mark"> *</span>
+                                            </label>                                    
+                                            <input type="email" class="form-control s_website_form_input" name="email" required="1" value="" placeholder="" id="omvigjyta6q" data-fill-with="undefined"/>
+                                        </div>
+                                        
+                                        <div data-visibility-condition="" data-visibility-between="" class="s_website_form_field mb-3 col-12 s_website_form_required s_website_form_field_hidden" data-type="many2many" data-name="Field">
+                                            <div class="row s_col_no_resize s_col_no_bgcolor">
+                                                <label class=" col-sm-auto s_website_form_label " style="width: 200px" for="o5ouhekkvpxr">
+                                                    <span class="s_website_form_label_content">S'abonner à</span>
+                                                    <span class="s_website_form_mark"> *</span>
+                                                </label>
+                                                <div class="col-sm">
+                                                    <div class="row s_col_no_resize s_col_no_bgcolor s_website_form_multiple" data-name="list_ids" data-display="horizontal">
+                                                        <div class="checkbox col-12 col-lg-4 col-md-6">
+                                                            <div class="form-check">
+                                                                <input type="checkbox" class="s_website_form_input form-check-input" id="o5ouhekkvpxr0" name="list_ids" checked="checked" value="17" required="1" data-fill-with="undefined"/>
+                                                                <label class="form-check-label s_website_form_check_label" for="o5ouhekkvpxr0">
+                                                                    Écoles et associations (0)
+                                                                </label>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="mb-0 py-2 col-12 s_website_form_submit text-start s_website_form_no_submit_label" data-name="Submit Button">
+                                            <div style="width: 200px;" class="s_website_form_label"/><a href="#" role="button" class="btn btn-primary btn-lg s_website_form_send" data-bs-original-title="" title="" aria-describedby="popover85423">Recevoir le dossier</a><span id="s_website_form_result"/>
+                                            <br/>
+                                        </div>
+
+                                    </div>
+                                </form>
+                            </div>
+                        </section>
+
+                        <!-- Two col -->
+                        <section class="s_three_columns pt48 pb32 o_colored_level o_cc o_cc3" data-vcss="001" data-snippet="s_three_columns" data-name="Columns">
+                            <div class="container">
+                                <div class="row d-flex align-items-stretch">
+                                    <div class="s_col_no_bgcolor pt16 pb16 col-lg-6 o_anim_slide_in o_anim_from_bottom" style="--wanim-intensity: 15; animation-delay: 0.3s; animation-duration: 0.3s;">
+                                        <h2 class="text-center h3 mb-2">Tu veux en savoir plus</h2>
+                                        <p class="text-center">sur la façon dont on crée un coaching ?</p>
+                                        <p class="lead text-center"><a href="/blog"><font class="text-o-color-3"><span class="fa fa-plus me-3" contenteditable="false" />Un article de blog en parle !</font></a><br/></p>
+                                    </div>
+                                    <div class="s_col_no_bgcolor pt16 pb16 col-lg-6 o_anim_slide_in o_anim_from_bottom" style="--wanim-intensity: 15; animation-delay: 0.3s; animation-duration: 0.6s;">
+                                        <h2 class="text-center h3 mb-2">Nos cours</h2>
+                                        <p class="text-center">Alors l'impro, c'est fait pour toi ? É.v.i.d.e.m.m.e.n.t !</p>
+                                        <p class="lead text-center"><a href="/events"><font class="text-o-color-3"><span class="fa fa-plus me-3" contenteditable="false" />Découvre nos cours</font></a><br/></p>
+                                    </div>
+                                    
+                                </div>
+                            </div>
+                        </section>
+                        
+                    </div>
+
+                </t>
+            </t>
+        </field>
+    </record>
+
+</odoo>

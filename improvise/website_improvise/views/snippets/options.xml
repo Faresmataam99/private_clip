@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- WEBSITE BUILDER - Add options -->
+    <!-- ============================= -->
+
+    <template id="snippet_options" inherit_id="website.snippet_options" name="Improvise Options">
+        
+        <!-- data-selector="section"-->
+        <xpath expr="." position="inside">
+            <div id="x_font_options"  data-selector="h1, h2, h3, h4, h5, h6"> 
+                <we-select string="Police titre">
+                    <we-button data-select-class="">Serif</we-button>
+                    <we-button data-select-class="x_font_family-content">Sans Serif</we-button>
+                </we-select>
+                <we-select string="hauteur ligne titre">
+                    <we-button data-select-class="">Défaut</we-button>
+                    <we-button data-select-class="x_height_1">1</we-button>
+                    <we-button data-select-class="x_height_2">2</we-button>
+                    <we-button data-select-class="x_height_3">3</we-button>
+                </we-select>
+            </div>
+        </xpath>
+
+    </template>
+
+</odoo>

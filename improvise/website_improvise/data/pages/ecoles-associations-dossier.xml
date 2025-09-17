@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+
+    <!-- Ecoles & Associations: Dossier -->
+    <record id="website_improvise.ecoles_associations_dossier" model="website.page">
+        <field name="is_published" eval="True" />
+        <field name="website_indexed" eval="False"/>
+        <field name="key">website_improvise.ecoles_associations_dossier</field>
+        <field name="name">Ecoles et Associations: dossier</field>
+        <field name="type">qweb</field>
+        <field name="url">/ecoles-associations-dossier</field>
+        <field name="website_id">1</field>
+        <field name="header_overlay" eval="False"/>
+        <field name="arch" type="xml">
+            <t name="Ecoles et Associations: dossier" t-name="website_improvise.ecoles_associations_dossier">
+                <t t-call="website.layout">
+
+                    <!-- Content -->
+                    <div id="wrap" class="oe_structure">
+
+                        <!-- Title -->
+                        <section class="s_title pt64 pb64 o_colored_level o_cc o_cc5" data-vcss="001" data-snippet="s_title" data-name="Titre">
+                            <div class="s_allow_columns o_container_small">
+                                <h1 class="text-center h2">Écoles et les associations :<br/><font class="text-o-color-3">Votre dossier</font></h1>
+                            </div>
+                        </section>
+
+                        <!-- Download button -->
+                        <section class="s_text_block o_colored_level pb112 pt112" data-snippet="s_text_block" data-name="Text">
+                            <div class="s_allow_columns o_container_small">
+                                <p class="text-center">Si tu souhaites intégrer l'impro dans ton école (cours et/ou spectacles), tu peux télécharger notre dossier pour avoir plus d'infos.</p><p style="text-align: center;"></p>
+                                <p class="text-center"><a class="btn btn-primary btn-lg" href="https://improvise.odoo.com/document/share/8/396bd2de-a52c-4ba8-8f36-9017c750ace4" target="_blank"><span class="fa fa-download"/>  Télécharger le dossier</a></p>
+                            </div>
+                        </section>
+                        
+                        <!-- Two col -->
+                        <section class="s_three_columns pt48 pb32 o_colored_level o_cc o_cc3" data-vcss="001" data-snippet="s_three_columns" data-name="Columns">
+                            <div class="container">
+                                <div class="row d-flex align-items-stretch">
+                                    <div class="s_col_no_bgcolor pt16 pb16 col-lg-6 o_anim_slide_in o_anim_from_bottom" style="--wanim-intensity: 15; animation-delay: 0.3s; animation-duration: 0.3s;">
+                                        <h2 class="text-center h3 mb-2">Tu veux en savoir plus</h2>
+                                        <p class="text-center">sur la façon dont on crée un coaching ?</p>
+                                        <p class="lead text-center"><a href="/blog"><font class="text-o-color-3"><span class="fa fa-plus me-3" contenteditable="false" />Un article de blog en parle !</font></a><br/></p>
+                                    </div>
+                                    <div class="s_col_no_bgcolor pt16 pb16 col-lg-6 o_anim_slide_in o_anim_from_bottom" style="--wanim-intensity: 15; animation-delay: 0.3s; animation-duration: 0.6s;">
+                                        <h2 class="text-center h3 mb-2">Nos cours</h2>
+                                        <p class="text-center">Alors l'impro, c'est fait pour toi ? É.v.i.d.e.m.m.e.n.t !</p>
+                                        <p class="lead text-center"><a href="/events"><font class="text-o-color-3"><span class="fa fa-plus me-3" contenteditable="false" />Découvre nos cours</font></a><br/></p>
+                                    </div>
+                                    
+                                </div>
+                            </div>
+                        </section>
+                        
+                    </div>
+
+                </t>
+            </t>
+        </field>
+    </record>
+
+</odoo>

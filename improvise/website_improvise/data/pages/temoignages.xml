@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+
+    <!-- Temoignages -->
+    <record id="website_improvise.temoignages" model="website.page">
+        <field name="is_published" eval="True" />
+        <field name="key">website_improvise.temoignages</field>
+        <field name="name">Témoignages</field>
+        <field name="type">qweb</field>
+        <field name="url">/temoignages</field>
+        <field name="website_id">1</field>
+        <field name="header_overlay" eval="False"/>
+        <field name="arch" type="xml">
+            <t name="Témoignages" t-name="website_improvise.temoignages">
+                <t t-call="website.layout">
+
+                    <!-- Title -->
+                    <t t-set="additional_title" t-value="Témoignages" />
+
+                    <!-- Content -->
+                    <div id="wrap" class="oe_structure">
+
+                        <!-- Title -->
+                        <section class="s_title pt64 pb64 o_colored_level o_cc o_cc5" data-vcss="001" data-snippet="s_title" data-name="Titre">
+                            <div class="s_allow_columns o_container_small">
+                                <h1 class="text-center h2">Les témoignages de divers participants à nos cours d'impro</h1>
+                            </div>
+                        </section>
+
+                        <!-- Testimonials Masonry -->
+                        <section class="s_three_columns x_wd_three_columns_testimonials o_cc o_cc1 pt80 pb80 o_colored_level" data-vcss="001" data-snippet="s_three_columns" data-name="Colonnes" >
+                            <div class="container">
+
+                                <div class="row">
+                                    <div class="col-lg-6">
+                                        
+                                        <section lass="s_text_block" data-snippet="s_text_block" data-name="Témoignage">
+                                            <div class="card rounded mb-5 position-relative overflow-visible px-4">
+                                                <img src="/web/image/website_improvise.img_testimonial_1" class="img img-fluid d-block mx-auto rounded-circle position-absolute top-0 translate-middle-x mt-5 x_index_1" width="70" height="70" alt="Photo profile Simon"  />
+                                                <div class="card-body position-relative rounded o_cc o_cc3 p-5 pt56" style="background-color: #f6f8f8 !important;">
+                                                    <img src="/web/image/website_improvise.img_quote" class="img img-fluid d-block mx-auto position-absolute start-100 top-0 pt-4 ms-n5 translate-middle-x x_index_1" width="60" height="60" alt="Quote picto" />
+                                                    <h2 class="position-relative h5 x_font_family-content x_index_2">Dès la première session, le coach a su nous mettre dans l'ambiance et à l'aise !</h2>
+                                                    <p class="position-relative card-text x_index_2">Cela fait maintenant quelques mois que je suis une initiation à l'improvisation avec Improvise ! Celle-ci est organisée en séances de deux heures chaque semaine et a pour but de découvrir le monde de l'impro en petits groupes. Dès la première session, le "coach" a su nous mettre dans l'ambiance et à l'aise ! Insistants sur la participation et l'interaction, les différents exercices et mini-scènes d'improvisation sont très amusantes et permettent de créer immédiatement une cohésion d'équipe. Je pense pouvoir dire que chacun d'entre nous attend désormais le jeudi soir avec impatience ! Ce que j'aime particulièrement est le mix entre l'humour et l'énergie, toujours primordial, et l'apprentissage personnel et de l'impro. Chaque exercice a en effet une façon de nous faire réaliser l'importance de la spontanéité, la confiance en soi, l'écoute des autres et l'esprit d'équipe dans des représentations. Ensuite, on peut directement appliquer ces concepts afin de nous améliorer sur scène. On sent vraiment la réflexion et l'approche très pédagogique mise en place derrière.</p>
+                                                    <p class="position-relative card-text x_index_2">Bref, l'impro, au travers de cette initiation, est devenu très rapidement quelque chose d'addictif pour chacun des membres du groupe et moi-même ! Nous avons d'ailleurs décidé d'un commun accord de tous continuer au module suivant !</p>
+                                                    <p class="position-relative card-text x_index_2">- Emmanuel Guyot, Project Consultant - 25 ans</p>
+                                                </div>
+                                            </div>
+                                        </section>
+                                        <section lass="s_text_block" data-snippet="s_text_block" data-name="Témoignage">
+                                            <div class="card rounded mb-5 position-relative overflow-visible px-4">
+                                                <img src="/web/image/website_improvise.img_testimonial_2" class="img img-fluid d-block mx-auto rounded-circle position-absolute top-0 translate-middle-x mt-5 x_index_1" width="70" height="70" alt="Photo profile Simon"  />
+                                                <div class="card-body position-relative rounded o_cc o_cc3 p-5 pt56" style="background-color: #f6f8f8 !important;">
+                                                    <img src="/web/image/website_improvise.img_quote" class="img img-fluid d-block mx-auto position-absolute start-100 top-0 pt-4 ms-n5 translate-middle-x x_index_1" width="60" height="60" alt="Quote picto" />
+                                                    <h2 class="position-relative h5 x_font_family-content x_index_2">Deux années plus tard, je m'amuse toujours autant</h2>
+                                                    <p class="position-relative card-text x_index_2">Cela fait maintenant deux ans que j'ai commencé l'improvisation chez Improvise. Je me suis lancée dans l'improvisation car j'avais besoin d'un exutoire. Étant d'un naturel anxieux, j'avais besoin d'un loisir qui me détende. Je dois vous avouer que j'ai eu du mal à m'inscrire au cours d'Improvise. J'avais peur de ne pas aimer ça, de ne pas trouver ma place. Au Salon Retrouvailles, j'ai discuté avec Amaël, un coach d'improvise. Il m'a rassurée, j'avais besoin d'un petit coup de pouce pour m'inscrire et c'est ce qu'il a fait. Au premier coaching, j'étais curieuse et anxieuse. Heureusement, notre coach a su transformer mon anxiété en plaisir grâce aux jeux et aux exercices. Depuis ce premier cours, je n'ai pas quitté l'improvisation. Deux années plus tard, je m'amuse toujours autant et j'en apprends toutes les semaines grâce à Improvise. Rien n'est parfait, il y a des cours que j'aime moins que d'autres. Cependant, en général, l'improvisation m'aide à me libérer de mon anxiété, à assumer mes actes, même les plus bêtes. Et surtout, l'improvisation m'a permis de rencontrer des nouvelles personnes qui sont maintenant devenues des amis proches. En conclusion, c'est une expérience fun et humaine que je recommande !</p>
+                                                    <p class="position-relative card-text x_index_2">- Jessica, Logopède - 23 ans</p>
+                                                </div>
+                                            </div>
+                                        </section>
+                                        <section lass="s_text_block" data-snippet="s_text_block" data-name="Témoignage">
+                                            <div class="card rounded mb-5 position-relative overflow-visible px-4">
+                                                <img src="/web/image/website_improvise.img_testimonial_3" class="img img-fluid d-block mx-auto rounded-circle position-absolute top-0 translate-middle-x mt-5 x_index_1" width="70" height="70" alt="Photo profile Simon"  />
+                                                <div class="card-body position-relative rounded o_cc o_cc3 p-5 pt56" style="background-color: #f6f8f8 !important;">
+                                                    <img src="/web/image/website_improvise.img_quote" class="img img-fluid d-block mx-auto position-absolute start-100 top-0 pt-4 ms-n5 translate-middle-x x_index_1" width="60" height="60" alt="Quote picto" />
+                                                    <h2 class="position-relative h5 x_font_family-content x_index_2">Cela m'a donné un véritable coup de pouce pour l'aisance à l'oral</h2>
+                                                    <p class="position-relative card-text x_index_2">Pour moi, l'impro est l'occasion de souffler et de rire un bon coup avec des personnes super chouettes ! Cela m'a permis de dépasser certaines craintes, notamment celle du regard des autres, et cela m'a donné un véritable coup de pouce pour l'aisance à l'oral. De plus, les séances sont intéressantes et bien organisées, nous avons pu avoir un bon aperçu de ce qu'est l'impro et je ne compte pas m'arrêter là !</p>
+                                                    <p class="position-relative card-text x_index_2">Je recommande cette initiation à n'importe qui !</p>
+                                                    <p class="position-relative card-text x_index_2">- Laurie Chantry, Etudiante en logopédie - 19 ans</p>
+                                                </div>
+                                            </div>
+                                        </section>
+                                        
+                                    </div>
+                                    <div class="col-lg-6">
+                                        
+                                        <section lass="s_text_block" data-snippet="s_text_block" data-name="Témoignage">
+                                            <div class="card rounded mb-5 position-relative overflow-visible px-4">
+                                                <img src="/web/image/website_improvise.img_testimonial_4" class="img img-fluid d-block mx-auto rounded-circle position-absolute top-0 translate-middle-x mt-5 x_index_1" width="70" height="70" alt="Photo profile Simon"  />
+                                                <div class="card-body position-relative rounded o_cc o_cc3 p-5 pt56" style="background-color: #f6f8f8 !important;">
+                                                    <img src="/web/image/website_improvise.img_quote" class="img img-fluid d-block mx-auto position-absolute start-100 top-0 pt-4 ms-n5 translate-middle-x x_index_1" width="60" height="60" alt="Quote picto" />
+                                                    <h2 class="position-relative h5 x_font_family-content x_index_2">Il faut avoir suivi des cours d'impro au moins une fois dans sa vie !</h2>
+                                                    <p class="position-relative card-text x_index_2">L'impro m'a permis de faire la rencontre de très chouettes personnes, elle m'a permis de grandir et de mieux m'affirmer. Elle m'a aussi beaucoup aidée, notamment pour la prise de parole dans un amphi ou dans un groupe d'étudiants. C'est une chouette expérience, très enrichissante et bien évidemment bénéfique ! Je pense qu'il faut avoir suivi des cours d'impro au moins une fois dans sa vie, ça en vaut vraiment la peine !</p>
+                                                    <p class="position-relative card-text x_index_2">- Lucie Cormeau, Etudiante en sciences - 18 ans</p>
+                                                </div>
+                                            </div>
+                                        </section>
+                                        <section lass="s_text_block" data-snippet="s_text_block" data-name="Témoignage">
+                                            <div class="card rounded mb-5 position-relative overflow-visible px-4">
+                                                <img src="/web/image/website_improvise.img_testimonial_5" class="img img-fluid d-block mx-auto rounded-circle position-absolute top-0 translate-middle-x mt-5 x_index_1" width="70" height="70" alt="Photo profile Simon"  />
+                                                <div class="card-body position-relative rounded o_cc o_cc3 p-5 pt56" style="background-color: #f6f8f8 !important;">
+                                                    <img src="/web/image/website_improvise.img_quote" class="img img-fluid d-block mx-auto position-absolute start-100 top-0 pt-4 ms-n5 translate-middle-x x_index_1" width="60" height="60" alt="Quote picto" />
+                                                    <h2 class="position-relative h5 x_font_family-content x_index_2">Super pour lâcher prise sur le quotidien et développer sa spontanéité.</h2>
+                                                    <p class="position-relative card-text x_index_2">J'ai adoré ! On aborde plein d'aspects différents de l'impro, ce qui permet de faire un tour d'horizon qui s'enrichit à chaque séance. Le début des coachings est toujours axé sur des exercices précis qui permettent de créer une atmosphère de confiance assez rapidement au sein du groupe et de se préparer à l'impro proprement dite. Comme je n'avais aucune base, ces exercices de préparation ont été très utiles pour arriver à "se lancer". Au final, ça donne un groupe sympa où on se sent à l'aise pour expérimenter. Conclusion : de belles rencontres, un coach dynamique et plein d'humour, des exercices bien pensés pour permettre à tous de tester l'expérience d'une improvisation. Super pour lâcher prise sur le quotidien et développer sa spontanéité.</p>
+                                                    <p class="position-relative card-text x_index_2">- Mylène R., Doctorante en géographie - 27 ans</p>
+                                                </div>
+                                            </div>
+                                        </section>
+                                        <section lass="s_text_block" data-snippet="s_text_block" data-name="Témoignage">
+                                            <div class="card rounded mb-5 position-relative overflow-visible px-4">
+                                                <img src="/web/image/website_improvise.img_testimonial_6" class="img img-fluid d-block mx-auto rounded-circle position-absolute top-0 translate-middle-x mt-5 x_index_1" width="70" height="70" alt="Photo profile Simon"  />
+                                                <div class="card-body position-relative rounded o_cc o_cc3 p-5 pt56" style="background-color: #f6f8f8 !important;">
+                                                    <img src="/web/image/website_improvise.img_quote" class="img img-fluid d-block mx-auto position-absolute start-100 top-0 pt-4 ms-n5 translate-middle-x x_index_1" width="60" height="60" alt="Quote picto" />
+                                                    <h2 class="position-relative h5 x_font_family-content x_index_2">J'ai été très agréablement surprise par la qualité et le professionnalisme du coaching offert</h2>
+                                                    <p class="position-relative card-text x_index_2">Je me suis inscrite à cette initiation d'impro avec pour seule attente de passer un moment de détente dans la créativité, et dans une chouette dynamique de groupe. J'avais fait une initiation il y a quelques années mais j'ai été très agréablement surprise par la qualité et le professionnalisme du coaching offert. En effet, chaque séance travaille un sujet en particulier (les lieux, la voix, les émotions, ...).</p>
+                                                    <p class="position-relative card-text x_index_2">Au fil des séances, on prend réellement conscience du challenge et du travail que représente la construction de belles impros. Les détails y sont travaillés, de manière super ludique, toujours dans la bienveillance et la bonne humeur, avec l'aide de l'ensemble d'un très chouette groupe.</p>
+                                                    <p class="position-relative card-text x_index_2">Pas besoin d'être doué, pas besoin d'être à l'aise, pas besoin de connaître quelqu'un dans le groupe. Lance-toi juste dans l'aventure, dépasse-toi pas à pas et laisse-toi séduire par cet art magique qu'est l'impro...</p>
+                                                    <p class="position-relative card-text x_index_2">L'initiation n'est que la mise en bouche d'un buffet varié, j'ai hâte de goûter à la suite !</p>
+                                                    <p class="position-relative card-text x_index_2">Merci pour cette note de couleur qui embellit mes lundis !</p>
+                                                    <p class="position-relative card-text x_index_2">- Sandrine Fonsny, Social Worker - 31 ans</p>
+                                                </div>
+                                            </div>
+                                        </section>
+                                        
+                                    </div>
+                                </div>
+
+                            </div>
+                        </section>
+
+                        <!-- Paragraph -->
+                        <section class="s_text_block o_colored_level o_cc o_cc1 pt40 pb40" data-vcss="001" data-snippet="s_title" data-name="Title" style="position: relative;"> 
+                            <div class="s_allow_columns o_container_small">
+                                <p class="lead text-center"><a href="/contact"><font class="text-o-color-3"><span class="fa fa-plus me-3" contenteditable="false" />Tu veux laisser un témoignage ?</font></a><br/></p>
+                            </div>
+                        </section>
+
+                        <!-- Two col -->
+                        <section class="s_three_columns pt48 pb32 o_colored_level o_cc o_cc3" data-vcss="001" data-snippet="s_three_columns" data-name="Columns">
+                            <div class="container">
+                                <div class="row d-flex align-items-stretch">
+                                    <div class="s_col_no_bgcolor pt16 pb16 col-lg-6 o_anim_slide_in o_anim_from_bottom" style="--wanim-intensity: 15; animation-delay: 0.3s; animation-duration: 0.3s;">
+                                        <h2 class="text-center h3 mb-2">Tu veux en savoir plus</h2>
+                                        <p class="text-center">sur la façon dont on crée un coaching ?</p>
+                                        <p class="lead text-center"><a href="/blog"><font class="text-o-color-3"><span class="fa fa-plus me-3" contenteditable="false" />Un article de blog en parle !</font></a><br/></p>
+                                    </div>
+                                    <div class="s_col_no_bgcolor pt16 pb16 col-lg-6 o_anim_slide_in o_anim_from_bottom" style="--wanim-intensity: 15; animation-delay: 0.3s; animation-duration: 0.6s;">
+                                        <h2 class="text-center h3 mb-2">Nos cours</h2>
+                                        <p class="text-center">Alors l'impro, c'est fait pour toi ? É.v.i.d.e.m.m.e.n.t !</p>
+                                        <p class="lead text-center"><a href="/events"><font class="text-o-color-3"><span class="fa fa-plus me-3" contenteditable="false" />Découvre nos cours</font></a><br/></p>
+                                    </div>
+                                    
+                                </div>
+                            </div>
+                        </section>
+                        
+                    </div>
+
+                </t>
+            </t>
+        </field>
+    </record>
+
+</odoo>

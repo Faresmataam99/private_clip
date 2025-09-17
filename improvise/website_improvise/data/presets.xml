@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Change the logo img -->
+    <record id="website.default_website" model="website">
+        <field name="logo" type="base64" file="website_improvise/static/src/img/logo.svg"/>
+    </record>
+
+    <!-- HEADER -->
+    <!-- ======================================= -->
+
+    <!-- Disable Default Header -->
+    <record id="website.template_header_default" model="ir.ui.view">
+        <field name="active" eval="False"/>   
+    </record>
+
+    <!-- Change Menu Items Alignment -->
+    <record id="website.template_header_default_align_center" model="ir.ui.view">
+        <field name="active" eval="True"/>
+    </record>
+
+    <!-- Disable Default Scroll Effect -->
+    <record id="website.header_visibility_standard" model="ir.ui.view">
+        <field name="active">False</field>
+    </record>
+    <!-- Enable Fixed Header -->
+    <record id="website.header_visibility_fixed" model="ir.ui.view">
+        <field name="active">True</field>
+    </record>
+
+    <!-- Add Header Option -->
+    <template id="template_header_opt" inherit_id="website.snippet_options" name="Header Template - Option">
+        <xpath expr="//we-select[@data-variable='header-template']" position="inside">
+           <we-button title="improvise"
+              data-customize-website-views="website_improvise.header"
+              data-customize-website-variable="'improvise'"  data-img="/website_improvise/static/src/img/_wbuilder/footer_header_opt.svg"/>
+        </xpath>
+    </template>
+
+
+    <!-- FOOTER -->
+    <!-- ======================================= -->
+
+    <!-- Disable Default Footer -->
+    <record id="website.footer_custom" model="ir.ui.view">
+        <field name="active" eval="True"/>
+    </record>
+
+    <!-- No Copyright -->
+    <record id="website.footer_no_copyright" model="ir.ui.view">
+        <field name="active" eval="True"/>    
+    </record>   
+
+    <!-- Add Footer Option -->
+    <template id="footer_opt" inherit_id="website.snippet_options" name="Footer Template - Option">
+        <xpath expr="//we-select[@data-variable='footer-template']" position="inside">
+            <we-button title="improvise"
+                data-customize-website-views="website_improvise.footer"
+                data-customize-website-variable="'improvise'"
+                data-img="/website_improvise/static/src/img/_wbuilder/footer_header_opt.svg"/>
+        </xpath>
+    </template>
+
+    <!-- BLOG-->
+    <!-- ======================================= -->
+
+    <!-- Remove suggested post-->
+    <record id="website_blog.opt_blog_post_read_next" model="ir.ui.view">
+        <field name="active" eval="False"/>    
+    </record>
+
+</odoo>

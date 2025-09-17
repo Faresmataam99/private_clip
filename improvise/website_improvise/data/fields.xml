@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Events custom fields -->
+    <!-- ======================================= -->
+
+    <!-- Module -->
+    <record id="x_event_module" model="ir.model.fields">
+        <field name="name">x_event_module</field>
+        <field name="field_description">Type de module</field>
+        <field name="ttype">selection</field>
+        <field name="selection">[["1","Module 1"],["2","Module 2"],["3","Module 3"],["4","Module 4"],["5","Module 5"],["6","Module 6"],["thematique","Modules thématiques"],["ados","Module ados"],["onstage","OnStage"],["we","WE d'impro"],["improcoach","ImproCoach"],["summerweek","SummerWeek"],["smiley","Smiley"]]</field>
+        <field name="state">manual</field>
+        <field name="index">0</field>
+        <field name="translate" eval="True" />
+        <field name="model_id" ref="event.model_event_event" />
+        <field name="required" eval="True"/>
+    </record>
+
+    <!-- Base level -->
+    <record id="x_event_base_level" model="ir.model.fields">
+        <field name="name">x_event_base_level</field>
+        <field name="field_description">Niveau de base</field>
+        <field name="ttype">selection</field>
+        <field name="selection">[["1","1"],["2","2"],["3","3"]]</field>
+        <field name="state">manual</field>
+        <field name="index">0</field>
+        <field name="translate" eval="True" />
+        <field name="model_id" ref="event.model_event_event" />
+        <field name="required" eval="True"/>
+    </record>
+
+    <!-- Max level -->
+    <record id="x_event_max_level" model="ir.model.fields">
+        <field name="name">x_event_max_level</field>
+        <field name="field_description">Niveau maximum</field>
+        <field name="ttype">selection</field>
+        <field name="selection">[["1","1"],["2","2"],["3","3"]]</field>
+        <field name="state">manual</field>
+        <field name="index">0</field>
+        <field name="translate" eval="True" />
+        <field name="model_id" ref="event.model_event_event" />
+    </record>
+
+    <!-- Duration -->
+    <record id="x_event_time" model="ir.model.fields">
+        <field name="name">x_event_time</field>
+        <field name="field_description">Durée de l'événement</field>
+        <field name="ttype">text</field>
+        <field name="state">manual</field>
+        <field name="index">0</field>
+        <field name="translate" eval="True" />
+        <field name="model_id" ref="event.model_event_event" />
+        <field name="required" eval="True"/>
+    </record>
+
+     <!-- Add new tab on event page for custom fields -->
+     <record id="view_event_form_improvise" model="ir.ui.view">
+        <field name="name">event.event.view.form.inherit.improvise</field>
+        <field name="model">event.event</field>
+        <field name="inherit_id" ref="website_event.event_event_view_form" />
+        <field name="arch" type="xml">
+            
+
+            <xpath expr="//page[@name='event_notes']" position="after">
+                <page string="Extra" name="extra">
+                    <group>
+                        <group>
+                            <field name="x_event_module"/>
+                            <field name="x_event_base_level"/>
+                            <field name="x_event_max_level"/>
+                            <field name="x_event_time"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+
+        </field>
+    </record>
+
+</odoo>

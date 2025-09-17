@@ -1,0 +1,57 @@
+//scroll
+#wrapwrap::-webkit-scrollbar {
+    width: 6px;
+    background-color: o-color('o-color-5');
+}
+#wrapwrap::-webkit-scrollbar-thumb {
+    background-color: o-color('o-color-1');
+    border-radius: 10px;
+}
+
+//newsletter
+.s_newsletter_subscribe_form .btn {
+    border-radius: 0 8px 8px 0 !important;
+}
+
+//header overlay
+#wrapwrap.o_header_overlay > header:not(.o_header_affixed):not(.o_top_menu_collapse_shown) > .navbar {
+    .btn-primary {
+        background-color: o-color("o-color-3") !important;
+        color: o-color("o-color-5") !important;
+    }
+    .nav-item > .nav-link {
+        color: white !important;
+    }
+}
+
+//logo
+header .navbar-brand img {
+    @include media-breakpoint-down(md) {
+        height: 30px !important;
+    }
+}
+
+//nav
+#top_menu > .nav-item {
+    margin: 0 0.6vw;
+    @include media-breakpoint-up(lg) {
+        &:first-of-type {
+            margin-left: auto;
+        }
+    }
+}
+//CTA
+#top_menu_container .btn_cta {
+    @include media-breakpoint-down(md) {
+        padding: 0.8rem 1rem;
+        font-size: 0.7rem;
+    }
+}
+#wrapwrap.o_header_overlay > header:not(.o_header_affixed):not(.o_header_sidebar):not(.o_top_menu_collapse_shown) > .navbar .navbar-toggler-icon {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255, 255, 255, 0.55%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e") !important;
+    mask: none !important;
+    background-color: transparent !important;  
+}
+.o_pwa_install_banner {
+    display: none !important;
+}

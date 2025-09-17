@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+
+    <!-- Communautaire -->
+    <record id="website_improvise.communautaire" model="website.page">
+        <field name="is_published" eval="True" />
+        <field name="key">website_improvise.communautaire</field>
+        <field name="name">Communautaire</field>
+        <field name="type">qweb</field>
+        <field name="url">/communautaire</field>
+        <field name="website_id">1</field>
+        <field name="header_overlay" eval="False"/>
+        <field name="arch" type="xml">
+            <t name="Communautaire" t-name="website_improvise.communautaire">
+                <t t-call="website.layout">
+
+                    <!-- Title -->
+                    <t t-set="additional_title" t-value="Communautaire" />
+
+                    <!-- Content -->
+                    <div id="wrap" class="oe_structure">
+
+                        <!-- Title -->
+                        <section class="s_title pt64 pb64 o_colored_level o_cc o_cc5" data-vcss="001" data-snippet="s_title" data-name="Titre">
+                            <div class="s_allow_columns o_container_small">
+                                <h1 class="text-center h2">Nos événements communautaires</h1>
+                            </div>
+                        </section>
+
+                        <!-- Events -->
+                        <section data-snippet="s_events" class="s_events s_event_upcoming_snippet s_dynamic pt32 pb32 o_colored_level s_event_event_card o_dynamic_empty" data-name="Événements" data-number-of-records="10" data-filter-id="7" data-template-key="website_event.dynamic_filter_template_event_event_card" data-filter-by-tag-ids="[1]" data-force-minimum-max-limit-to16="1">
+                            <div class="container o_not_editable">
+                                <div class="css_non_editable_mode_hidden">
+                                    <div class="missing_option_warning alert alert-info rounded-0 fade show d-none d-print-none o_default_snippet_text">
+                                        Votre snippet dynamique sera affiché ici... Ce message est affiché parce que vous n'avez pas défini le filtre et le modèle à utiliser.<br/>
+                                    </div>
+                                </div>
+                                <div class="dynamic_snippet_template"/>
+                            </div>
+                        </section>
+                        
+                    </div>
+
+                </t>
+            </t>
+        </field>
+    </record>
+
+</odoo>

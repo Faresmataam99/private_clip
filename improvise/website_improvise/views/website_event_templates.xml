@@ -1,0 +1,970 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+
+    <!-- Remove comma after city in contact widget -->
+    <!-- <template id="contact" inherit_id="base.contact" name="Improvise - contact widget">
+        <xpath expr="//*[@t-if='city and 'city' in fields']/span/div" position="replace">
+            <span itemprop="addressLocality" t-esc="city"/><t t-if="country_id">,</t>
+            <span itemprop="addressCountry" t-esc="country_id"/> 
+        </xpath>
+    </template> -->
+
+    <!-- Events Listing -->
+    <!-- ======================================= -->
+
+    <!-- Add title on top of events page -->
+    <template id="index" inherit_id="website_event.index" name="Improvise - Events">
+        <xpath expr="//*[hasclass('o_wevent_index')]" position="before">
+            <div class="oe_structure oe_empty" id="oe_structure_website_events_listing">
+                <section class="s_title pt72 o_colored_level o_cc o_cc5 pb88" data-vcss="001"
+                    data-snippet="s_title" data-name="Titre">
+                    <div class="s_allow_columns o_container_small">
+                        <h1 class="text-center h2">Tous nos cours</h1>
+                        <p class="text-center">Tu trouveras ci-dessous l'ensemble de tous nos cours
+                            d'impro. Tu peux affiner ta recherche en utilisant les filtres, et
+                            réserver en cliquant sur le cours de ton choix.</p>
+                    </div>
+                </section>
+            </div>
+        </xpath>
+    </template>
+
+    <!-- Modify filter -->
+    <template id="index_topbar" inherit_id="website_event.index_topbar" name="Improvise - Topbar">
+        <!-- Hide Title-->
+        <xpath expr="//h2" position="replace" />
+        <!-- Add Margin Auto on Search -->
+        <xpath expr="//div[hasclass('o_wevent_search')]" position="attributes">
+            <attribute name="class" add="ms-auto mt-3 mt-md-0" separator=" " />
+        </xpath>
+        <!-- Remove Margin Top -->
+        <xpath expr="//div[hasclass('mt-3')]" position="attributes">
+            <attribute name="class" remove="mt-3 mb-4" separator=" " />
+        </xpath>
+        <!-- Modify z-index -->
+        <xpath expr="//div[hasclass('o_wevent_index_topbar_filters')]" position="attributes">
+            <attribute name="class" add="position-relative x_index_5" separator=" " />
+        </xpath>
+        <!-- Hide Specific Filters: Desktop -->
+        <!-- <xpath expr="//div[hasclass('dropdown')]" position="attributes">
+            <attribute name="t-if"
+                add="category.is_published 
+                 and category.tag_ids 
+                 and category.tag_ids.filtered('color') 
+                 and category.id in [8, 9, 10, 11]"
+                separator=" " />
+        </xpath> -->
+        <!-- Hide Specific Filters: Mobile -->
+        <xpath expr="//div[@id='o_wevent_index_offcanvas']//div[hasclass('accordion-item')]"
+            position="attributes">
+            <p>ghghghghghgh</p>
+            <attribute name="t-if"
+                add="category.is_published 
+                 and category.tag_ids 
+                 and category.tag_ids.filtered('color') 
+                 and category.id in [8, 9, 10, 11]"
+                separator=" " />
+        </xpath>
+        <!-- Add Icons -->
+        <xpath expr="//*[@t-out='tag.name']" position="after">
+            <ul t-if="tag.id == 12 or tag.id == 13 or tag.id == 14"
+                class="list-unstyled d-flex align-items-center justify-content-center mb-0 ms-2">
+                <li>
+                    <img src="/web/image/website_improvise.img_icons_smiley" class="ms-1" width="15"
+                        alt="Picto smiley" />
+                </li>
+                <li>
+                    <img src="/web/image/website_improvise.img_icons_smiley"
+                        t-attf-class="ms-1 #{'x_opacity_4' if tag.id == 12 else ''}" width="15"
+                        alt="Picto smiley" />
+                </li>
+                <li>
+                    <img src="/web/image/website_improvise.img_icons_smiley"
+                        t-attf-class="ms-1 #{'x_opacity_4' if tag.id != 14 else ''}" width="15"
+                        alt="Picto smiley" />
+                </li>
+            </ul>
+        </xpath>
+        <!-- Debut Collapsable Classes -->
+        <xpath expr="//button[hasclass('accordion-button')]" position="replace">
+            <button class="accordion-button collapsed"
+                type="button"
+                data-bs-toggle="collapse"
+                t-attf-aria-controls="o_wevent_offcanvas_cat_#{category.id}"
+                t-att-data-bs-target="'.o_wevent_offcanvas_cat_%s' % category.id"
+                aria-expanded="true">
+                <t t-out="category.name" />
+            </button>
+        </xpath>
+        <xpath expr="//div[contains(@t-attf-class, 'accordion-collapse')]" position="replace">
+            <div t-attf-id="o_wevent_offcanvas_cat_#{category.id}"
+                t-attf-class="o_wevent_offcanvas_cat_#{category.id} accordion-collapse collapse">
+                <div class="accordion-body pt-0">
+                    <ul class="list-group list-group-flush">
+                        <t
+                            t-if="category.is_published 
+                             and category.tag_ids 
+                             and category.tag_ids.filtered('color')"
+                            t-foreach="category.tag_ids" t-as="tag">
+                            <li t-if="tag.color" class="list-group-item border-0 px-0">
+                                <a
+                                    t-att-href="'/event?%s' % keep_query('*', tags=str((search_tags - tag).ids if tag in search_tags else (tag | search_tags).ids))"
+                                    class="text-reset" t-att-title="tag.name">
+                                    <div class="form-check">
+                                        <input class="form-check-input pe-none" type="checkbox"
+                                            t-attf-name="#{tag.color}"
+                                            t-att-checked="tag in search_tags" />
+                                        <label class="form-check-label" t-attf-for="#{tag.color}"
+                                            t-out="tag.name" />
+                                    </div>
+                                </a>
+                            </li>
+                        </t>
+                    </ul>
+                </div>
+            </div>
+        </xpath>
+    </template>
+
+    <template id="event_time" inherit_id="website_event.event_time"
+        name="Improvise - Filter by Date">
+        <!-- hide date filter -->
+        <xpath expr="//div[hasclass('dropdown')]" position="replace" />
+    </template>
+
+    <!-- Modify tags -->
+    <template id="searched_tags" inherit_id="website_event.searched_tags"
+        name="Improvise - Searched tags">
+        <xpath expr="//div" position="replace">
+            <div class="d-flex align-items-center mt16 mb16 flex-wrap">
+                <t t-foreach="search_tags" t-as="tag">
+                    <span
+                        class="align-items-baseline x_height_2 bg-o-color-3 text-white d-inline-flex px-3 py-2 rounded ml16 mb-2">
+                        <font style="font-size: 0.9rem;">
+                            <t t-out="tag.display_name" />
+                        </font>
+                        <a
+                            t-att-href="'/event?%s' % keep_query('*', tags=str((search_tags - tag).ids))"
+                            class="btn text-white py-0 ps-3 pe-0 border-0">&#215;</a>
+                    </span>
+                </t>
+            </div>
+        </xpath>
+    </template>
+
+    <!-- Events list item -->
+    <template id="events_list" inherit_id="website_event.events_list" name="Improvise - Events list">
+
+        <!-- Keep 3 cols on large screens -->
+        <xpath expr="//*[@t-if='opt_events_list_columns']" position="replace">
+            <t t-if="opt_events_list_columns" t-set="opt_event_size"
+                t-value="opt_index_sidebar and 'col-md-6' or 'col-md-6 col-lg-4'" />
+        </xpath>
+
+        <xpath expr="//*[@t-if='not event_ids']" position="replace">
+            <t t-if="not event_ids">
+                <div class="col-12">
+
+                    <!-- Newsletter SignUp form -->
+                    <div class="oe_structure">
+
+                        <section class="s_website_form pt16 pb16 o_colored_level" data-vcss="001"
+                            data-snippet="s_website_form" data-name="Formulaire">
+                            <div class="o_container_small">
+                                <div class="h3 mb-2">Aucun atelier correspondant à ta recherche
+                                    n'est actuellement disponible ...</div>
+                                <div class="h4 mb-5">mais ça ne saurait tarder ! Prends 30 secondes
+                                    et remplis le formulaire ci-dessous, cela nous permettra de te
+                                    contacter dès que l'atelier souhaité sera ouvert !</div>
+                                <form action="/website/form/" method="post"
+                                    enctype="multipart/form-data" class="o_mark_required"
+                                    data-mark="*" data-pre-fill="true" data-success-mode="redirect"
+                                    data-success-page="/contactus-thank-you"
+                                    data-model_name="mailing.contact">
+                                    <div class="s_website_form_rows row s_col_no_bgcolor">
+
+                                        <div data-visibility-condition="" data-visibility-between=""
+                                            class="s_website_form_field mb-3 col-12 s_website_form_required"
+                                            data-type="char" data-name="Field">
+                                            <label class="s_website_form_label" style="width: 200px"
+                                                for="o38tzhrjndnf">
+                                                <span class="s_website_form_label_content">Votre nom</span>
+                                                <span class="s_website_form_mark"> *</span>
+                                            </label>
+                                            <input type="text"
+                                                class="form-control s_website_form_input"
+                                                name="name" required="1" value="" placeholder=""
+                                                id="o38tzhrjndnf" data-fill-with="undefined" />
+                                        </div>
+
+                                        <div data-visibility-condition="" data-visibility-between=""
+                                            class="s_website_form_field mb-3 col-12 s_website_form_required"
+                                            data-type="email" data-name="Field">
+                                            <label class="s_website_form_label "
+                                                style="width: 200px" for="o7z48t5qu4av">
+                                                <span class="s_website_form_label_content">Votre
+                                                    email</span>
+                                                <span class="s_website_form_mark"> *</span>
+                                            </label>
+                                            <input type="email"
+                                                class="form-control s_website_form_input"
+                                                name="email" required="1" value="" placeholder=""
+                                                id="o7z48t5qu4av" data-fill-with="undefined" />
+                                        </div>
+
+                                        <div data-visibility-condition="" data-visibility-between=""
+                                            class="s_website_form_field mb-3 col-12 s_website_form_custom s_website_form_required"
+                                            data-type="many2one" data-name="Field">
+                                            <label class="s_website_form_label "
+                                                style="width: 200px" for="o3fm6kq49p3a">
+                                                <span class="s_website_form_label_content">
+                                                    Expérience</span>
+                                                <span class="s_website_form_mark"> *</span>
+                                            </label>
+                                            <select class="form-select s_website_form_input"
+                                                name="x_studio_experience" required="1"
+                                                id="o3fm6kq49p3a">
+                                                <option value="Sélectionnez votre niveau"
+                                                    selected="selected">Sélectionnez votre niveau</option>
+                                                <option value="Je suis totalement débutant.e">Je
+                                                    suis totalement débutant.e</option>
+                                                <option value="J'ai déjà fait de l'impro">J'ai déjà
+                                                    fait de l'impro</option>
+                                            </select>
+                                        </div>
+
+                                        <div data-visibility-condition="" data-visibility-between=""
+                                            class="s_website_form_field mb-3 col-12 s_website_form_required"
+                                            data-type="many2many" data-name="Field">
+                                            <label class="s_website_form_label mb-2"
+                                                for="o3rxepopcpo">
+                                                <span class="s_website_form_label_content">Je suis
+                                                    intéressé.e par des cours d'impro dans les
+                                                    villes suivantes :</span>
+                                            </label>
+                                            <div
+                                                class="row s_col_no_resize s_col_no_bgcolor s_website_form_multiple"
+                                                data-name="list_ids" data-display="vertical">
+
+                                                <div class="checkbox col-12 ">
+                                                    <div class="form-check">
+                                                        <input type="checkbox"
+                                                            class="s_website_form_input form-check-input"
+                                                            id="o3rxepopcpo0"
+                                                            name="list_ids" value="5" required="1"
+                                                            data-fill-with="undefined" />
+                                                        <label
+                                                            class="form-check-label s_website_form_check_label"
+                                                            for="o3rxepopcpo0">
+                                                            Bruxelles
+                                                        </label>
+                                                    </div>
+                                                </div>
+
+                                                <div class="checkbox col-12 ">
+                                                    <div class="form-check">
+                                                        <input type="checkbox"
+                                                            class="s_website_form_input form-check-input"
+                                                            id="o3rxepopcpo1"
+                                                            name="list_ids" value="6" required="1" />
+                                                        <label
+                                                            class="form-check-label s_website_form_check_label"
+                                                            for="o3rxepopcpo1">
+                                                            Charleroi
+                                                        </label>
+                                                    </div>
+                                                </div>
+
+                                                <div class="checkbox col-12 ">
+                                                    <div class="form-check">
+                                                        <input type="checkbox"
+                                                            class="s_website_form_input form-check-input"
+                                                            id="o3rxepopcpo2"
+                                                            name="list_ids" value="9" required="1" />
+                                                        <label
+                                                            class="form-check-label s_website_form_check_label"
+                                                            for="o3rxepopcpo2">
+                                                            Ciney
+                                                        </label>
+                                                    </div>
+                                                </div>
+
+                                                <div class="checkbox col-12 ">
+                                                    <div class="form-check">
+                                                        <input type="checkbox"
+                                                            class="s_website_form_input form-check-input"
+                                                            id="o3rxepopcpo3"
+                                                            name="list_ids" value="10" required="1" />
+                                                        <label
+                                                            class="form-check-label s_website_form_check_label"
+                                                            for="o3rxepopcpo3">
+                                                            Jupille
+                                                        </label>
+                                                    </div>
+                                                </div>
+
+                                                <div class="checkbox col-12 ">
+                                                    <div class="form-check">
+                                                        <input type="checkbox"
+                                                            class="s_website_form_input form-check-input"
+                                                            id="o3rxepopcpo4"
+                                                            name="list_ids" value="11" required="1" />
+                                                        <label
+                                                            class="form-check-label s_website_form_check_label"
+                                                            for="o3rxepopcpo4">
+                                                            La Louvière
+                                                        </label>
+                                                    </div>
+                                                </div>
+
+                                                <div class="checkbox col-12 ">
+                                                    <div class="form-check">
+                                                        <input type="checkbox"
+                                                            class="s_website_form_input form-check-input"
+                                                            id="o3rxepopcpo5"
+                                                            name="list_ids" value="7" required="1" />
+                                                        <label
+                                                            class="form-check-label s_website_form_check_label"
+                                                            for="o3rxepopcpo5">
+                                                            Liège
+                                                        </label>
+                                                    </div>
+                                                </div>
+
+                                                <div class="checkbox col-12 ">
+                                                    <div class="form-check">
+                                                        <input type="checkbox"
+                                                            class="s_website_form_input form-check-input"
+                                                            id="o3rxepopcpo6"
+                                                            name="list_ids" value="12" required="1" />
+                                                        <label
+                                                            class="form-check-label s_website_form_check_label"
+                                                            for="o3rxepopcpo6">
+                                                            Louvain-la-Neuve
+                                                        </label>
+                                                    </div>
+                                                </div>
+
+                                                <div class="checkbox col-12 ">
+                                                    <div class="form-check">
+                                                        <input type="checkbox"
+                                                            class="s_website_form_input form-check-input"
+                                                            id="o3rxepopcpo7"
+                                                            name="list_ids" value="13" required="1" />
+                                                        <label
+                                                            class="form-check-label s_website_form_check_label"
+                                                            for="o3rxepopcpo7">
+                                                            Mons
+                                                        </label>
+                                                    </div>
+                                                </div>
+
+                                                <div class="checkbox col-12 ">
+                                                    <div class="form-check">
+                                                        <input type="checkbox"
+                                                            class="s_website_form_input form-check-input"
+                                                            id="o3rxepopcpo8"
+                                                            name="list_ids" value="14" required="1" />
+                                                        <label
+                                                            class="form-check-label s_website_form_check_label"
+                                                            for="o3rxepopcpo8">
+                                                            Namur
+                                                        </label>
+                                                    </div>
+                                                </div>
+
+                                                <div class="checkbox col-12 ">
+                                                    <div class="form-check">
+                                                        <input type="checkbox"
+                                                            class="s_website_form_input form-check-input"
+                                                            id="o3rxepopcpo9"
+                                                            name="list_ids" value="15" required="1" />
+                                                        <label
+                                                            class="form-check-label s_website_form_check_label"
+                                                            for="o3rxepopcpo9">
+                                                            Tournai
+                                                        </label>
+                                                    </div>
+                                                </div>
+
+                                                <div class="checkbox col-12 ">
+                                                    <div class="form-check">
+                                                        <input type="checkbox"
+                                                            class="s_website_form_input form-check-input"
+                                                            id="o3rxepopcpo10"
+                                                            name="list_ids" value="16" required="1" />
+                                                        <label
+                                                            class="form-check-label s_website_form_check_label"
+                                                            for="o3rxepopcpo10">
+                                                            Verviers
+                                                        </label>
+                                                    </div>
+                                                </div>
+
+                                                <div class="checkbox col-12 ">
+                                                    <div class="form-check">
+                                                        <input type="checkbox"
+                                                            class="s_website_form_input form-check-input"
+                                                            id="o3rxepopcpo11"
+                                                            name="list_ids" value="8" required="1" />
+                                                        <label
+                                                            class="form-check-label s_website_form_check_label"
+                                                            for="o3rxepopcpo11">
+                                                            Waremme
+                                                        </label>
+                                                    </div>
+                                                </div>
+
+                                            </div>
+                                        </div>
+
+                                        <div
+                                            class="mb-0 py-2 col-12 s_website_form_submit text-start s_website_form_no_submit_label"
+                                            data-name="Submit Button">
+                                            <div style="width: 200px;" class="s_website_form_label" />
+                                            <a href="#" role="button"
+                                                class="btn btn-primary btn-lg s_website_form_send o_default_snippet_text">
+                                                Soumettre</a>
+                                            <span id="s_website_form_result" />
+                                        </div>
+
+                                    </div>
+                                </form>
+                            </div>
+                        </section>
+
+                    </div>
+
+                    <div class="alert alert-info text-center" groups="event.group_event_user">
+                        <p class="m-0">Use the top button '<b>+ New</b>' to create an event.</p>
+                    </div>
+                </div>
+            </t>
+        </xpath>
+
+        <xpath expr="//*[@t-foreach='event_ids']" position="replace">
+
+            <t t-foreach="event_ids" t-as="event">
+
+                <!-- Check if event cummunautaire + define variable -->
+                <t t-set="x_show_event" t-value="True" />
+                <t t-foreach="event.tag_ids.filtered(lambda tag: tag.category_id.is_published)"
+                    t-as="tag">
+                    <t t-if="tag.name == 'communautaire'" t-set="x_show_event" t-value="False" />
+                </t>
+
+                <!-- Show event if not communautaire -->
+                <div t-attf-class=" #{opt_event_size} mb-4" t-if="x_show_event">
+
+                    <a t-cache="event if not editable and event.website_published else None"
+                        t-attf-href="/event/#{ slug(event) }/register" class="text-decoration-none"
+                        t-att-data-publish="event.website_published and 'on' or 'off'">
+                        <article
+                            t-attf-class="h-100 bg-white #{opt_events_list_cards and 'card border-0'}"
+                            itemscope="itemscope" itemtype="http://schema.org/Event">
+                            <div class="h-100 row g-0">
+
+                                <div
+                                    t-att-class="'%s %s position-relative' % (
+                                    opt_events_list_columns and 'col-12' or 'col',
+                                    opt_events_list_columns and event.event_registrations_open and not event.event_registrations_sold_out and 'h-100' or '')">
+                                    <!-- Body -->
+                                    <main
+                                        t-attf-class="#{opt_events_list_cards and 'card-body d-flex flex-column h-100' or (opt_events_list_columns and 'py-3' or 'px-4')}">
+
+                                        <!-- Header -->
+                                        <div
+                                            class="x_event_card_header d-flex align-items-center justify-content-start mb-4">
+                                            <!-- icon -->
+                                            <span
+                                                class="x_event_card_header_icon d-block position-relative rounded bg-o-color-1 me-3 flex-shrink-0">
+                                                <img
+                                                    t-attf-src="/web/image/website_improvise.img_module_{{ event.x_event_module }}"
+                                                    class="d-block position-absolute top-50 start-50"
+                                                    alt="Picto module" />
+                                            </span>
+                                            <!-- Title -->
+                                            <h2
+                                                t-attf-class="card-title h5 x_font_family-content x_weight_500 mb-0 #{(not event.website_published) and 'text-danger'}">
+                                                <span t-field="event.name" itemprop="name" />
+                                            </h2>
+                                            <span
+                                                class="x_event_card_header__level d-flex flex-column align-items-center justify-content-center me-0 ms-auto">
+                                                <ul
+                                                    class="list-unstyled d-flex align-items-center justify-content-center mb-0">
+                                                    <li>
+                                                        <img
+                                                            src="/web/image/website_improvise.img_icons_smiley"
+                                                            class="ms-1" width="20"
+                                                            alt="Picto smiley" />
+                                                    </li>
+                                                    <li>
+                                                        <img
+                                                            src="/web/image/website_improvise.img_icons_smiley"
+                                                            t-attf-class="ms-1 #{'x_opacity_4' if event.x_event_base_level == '1' else ''}"
+                                                            width="20" alt="Picto smiley" />
+                                                    </li>
+                                                    <li>
+                                                        <img
+                                                            src="/web/image/website_improvise.img_icons_smiley"
+                                                            t-attf-class="ms-1 #{'x_opacity_4' if event.x_event_base_level != '3' else ''}"
+                                                            width="20" alt="Picto smiley" />
+                                                    </li>
+                                                </ul>
+                                                <t t-if="event.x_event_max_level">
+                                                    <p class="my-1">
+                                                        <i class="fa fa fa-long-arrow-down" />
+                                                    </p>
+                                                    <ul
+                                                        class="list-unstyled d-flex align-items-center justify-content-center mb-0">
+                                                        <li>
+                                                            <img
+                                                                src="/web/image/website_improvise.img_icons_smiley"
+                                                                class="ms-1" width="20"
+                                                                alt="Picto smiley" />
+                                                        </li>
+                                                        <li>
+                                                            <img
+                                                                src="/web/image/website_improvise.img_icons_smiley"
+                                                                t-attf-class="ms-1 #{'x_opacity_4' if event.x_event_max_level == '1' else ''}"
+                                                                width="20" alt="Picto smiley" />
+                                                        </li>
+                                                        <li>
+                                                            <img
+                                                                src="/web/image/website_improvise.img_icons_smiley"
+                                                                t-attf-class="ms-1 #{'x_opacity_4' if event.x_event_max_level != '3' else ''}"
+                                                                width="20" alt="Picto smiley" />
+                                                        </li>
+                                                    </ul>
+                                                </t>
+                                            </span>
+                                        </div>
+
+                                        <!-- Main -->
+                                        <div class="x_event_card_main mb-4">
+
+                                            <!-- Alerts -->
+                                            <div class="mb-3">
+                                                <span t-if="not event.event_registrations_open">
+                                                    <t t-if="not event.event_registrations_started">
+                                                        Registrations not yet open <span
+                                                            class="badge bg-o-color-1 text-white">Les
+                                                        inscriptions ouvrent bientôt!</span>
+                                                    </t>
+                                                    <t t-elif="event.event_registrations_sold_out">
+                                                        <span class="badge bg-o-color-3 text-white">Ce
+                                                            cours est complet</span>
+                                                    </t>
+                                                    <t t-else="">
+                                                        <span class="badge bg-o-color-3 text-white">Inscriptions
+                                                            fermées</span>
+                                                    </t>
+                                                </span>
+
+                                                <span class="badge bg-o-color-1 text-white"
+                                                    t-if="(event.seats_available &lt; 6) and (event.seats_available &gt; 0)">Ce
+                                                    cours est presque complet!</span>
+
+                                            </div>
+
+                                            <!-- Pictos -->
+                                            <ul class="list-unstyled">
+                                                <li
+                                                    class="d-flex align-items-start justify-content-start mb-2">
+                                                    <!-- Location -->
+                                                    <img
+                                                        src="/web/image/website_improvise.img_icons_compas"
+                                                        width="20" class="me-3" alt="Picto boussole" />
+                                                    <strong>
+                                                        <div class="o_not_editable"
+                                                            itemprop="location"
+                                                            t-out="event.address_id"
+                                                            t-options="{'widget': 'contact', 'fields': ['address'], 'no_marker': 'true'}" />
+                                                    </strong>
+                                                </li>
+                                                <hr />
+                                                <li
+                                                    class="d-flex align-items-center justify-content-start mb-2">
+                                                    <img
+                                                        src="/web/image/website_improvise.img_icons_watch"
+                                                        width="20" class="me-3" alt="Picto durée" />
+                                                    <div t-out="event.x_event_time" />
+                                                </li>
+                                                <li
+                                                    class="d-flex align-items-center justify-content-start mb-2">
+                                                    <!-- Start Date & Time -->
+                                                    <img
+                                                        src="/web/image/website_improvise.img_icons_calendar"
+                                                        width="20" class="me-3"
+                                                        alt="Picto calendrier" />
+                                                    <time class="o_not_editable"
+                                                        itemprop="startDate"
+                                                        t-att-datetime="event.date_begin">
+                                                        <span t-out="event.date_begin"
+                                                            t-options="{'widget': 'datetime', 'tz_name': event.date_tz, 'date_only': 'true', 'format': 'long', 'tz_name': event.date_tz}" />
+                                                    </time>
+                                                </li>
+                                            </ul>
+                                        </div>
+
+                                        <!-- Footer -->
+                                        <div class="x_event_card_footer mt-auto mb-0">
+                                            <p class="lead mb-0">
+                                                <font class="text-o-color-3"><span
+                                                        class="fa fa-plus me-3"
+                                                        contenteditable="false" />En savoir plus</font>
+                                            </p>
+                                        </div>
+
+                                    </main>
+                                </div>
+
+                            </div>
+                        </article>
+                    </a>
+
+                </div>
+
+            </t>
+
+        </xpath>
+
+    </template>
+
+    <!-- Single event -->
+    <!-- ======================================= -->
+
+    <template id="layout" inherit_id="website_event.layout" name="Improvise - Event">
+
+        <!-- Newsletter and social at bottom of the page -->
+        <xpath expr="//div[@id='oe_structure_website_event_layout_1']" position="inside">
+            <section class="s_three_columns pt32 pb80 o_colored_level o_cc o_cc1" data-vcss="001"
+                data-snippet="s_three_columns" data-name="Columns"
+                style="background-color: rgb(244, 245, 245);">
+                <div class="container">
+                    <div class="row d-flex align-items-stretch">
+                        <div
+                            class="s_col_no_bgcolor pt16 pb16 col-lg-6 o_anim_slide_in o_anim_from_bottom"
+                            style="--wanim-intensity: 15; animation-delay: 0.3s; animation-duration: 0.3s;">
+                            <h2 class="text-center h3 mb-2">Inscris-toi à notre newsletter</h2>
+                            <p class="text-center">pour ne louper aucun de nos ateliers et
+                                évènements</p>
+                            <!-- Newsletter -->
+                            <div class="s_newsletter_subscribe_form s_newsletter_list js_subscribe"
+                                data-vxml="001" data-list-id="1" data-name="Newsletter"
+                                data-snippet="s_newsletter_subscribe_form">
+                                <div class="input-group">
+                                    <input type="email" name="email"
+                                        class="js_subscribe_value form-control"
+                                        placeholder="Votre email..." />
+                                    <a role="button" href="#"
+                                        class="btn btn-primary js_subscribe_btn o_submit">Subscribe</a>
+                                    <a role="button" href="#"
+                                        class="btn btn-success js_subscribed_btn d-none o_submit"
+                                        disabled="disabled">Merci</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div
+                            class="s_col_no_bgcolor pt16 pb16 col-lg-6 o_anim_slide_in o_anim_from_bottom"
+                            style="--wanim-intensity: 15; animation-delay: 0.3s; animation-duration: 0.6s;">
+                            <h2 class="text-center h3 mb-2">Suis-nous sur les réseaux sociaux</h2>
+                            <p class="text-center">pour suivre nos aventures improvisées</p>
+                            <!-- Social Media -->
+                            <div class="s_social_media o_not_editable text-center"
+                                data-snippet="s_social_media" data-name="Social Media">
+                                <h4 class="s_social_media_title d-none">Social Media</h4>
+                                <a href="/website/social/facebook" class="s_social_media_facebook"
+                                    target="_blank">
+                                    <i class="fa fa-facebook rounded fa-2x text-o-color-2"
+                                        style="background-color: #4f6aa4;" />
+                                </a>
+                                <a href="/website/social/instagram" class="s_social_media_instagram"
+                                    target="_blank">
+                                    <i class="fa fa-instagram rounded fa-2x text-o-color-2"
+                                        style="background-color: #e7536f;" />
+                                </a>
+                                <a href="/website/social/youtube" class="s_social_media_youtube"
+                                    target="_blank">
+                                    <i class="fa fa-youtube rounded fa-2x text-o-color-2"
+                                        style="background-color: #d23639;" />
+                                </a>
+                                <a href="/website/social/linkedin" class="s_social_media_linkedin"
+                                    target="_blank">
+                                    <i class="fa fa-linkedin rounded fa-2x text-o-color-2"
+                                        style="background-color: #0967c3;" />
+                                </a>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+        </xpath>
+
+    </template>
+
+    <!-- Change cover-->
+    <template id="event_details" inherit_id="website_event.event_details"
+        name="Improvise - Event Header">
+        <xpath expr="//div[@name='event']" position="replace">
+            <div name="event" itemscope="itemscope" itemtype="http://schema.org/Event">
+                <div>
+                    <div class="oe_structure oe_empty" id="oe_structure_website_events_listing">
+                        <section
+                            class="s_title position-relative pt72 o_colored_level o_cc o_cc5 pb88"
+                            data-vcss="001" data-snippet="s_title" data-name="Titre">
+                            <div class="s_allow_columns o_container_small text-center">
+                                <span t-if="event.is_participating"
+                                    class="badge bg-o-color-3 text-white text-center mb-3">Vous êtes
+                                    inscrits</span>
+                                <h1 t-field="event.name" class="o_wevent_event_name text-center h2"
+                                    itemprop="name" placeholder="Event Title" />
+                                <h2 t-field="event.subtitle"
+                                    class="o_wevent_event_subtitle text-center x_weight_400 x_font_family-content h4"
+                                    placeholder="Event Subtitle" />
+                            </div>
+                            <span
+                                class="x_event_cover__icon d-block position-absolute start-50 top-100 translate-middle rounded">
+                                <img
+                                    t-attf-src="/web/image/website_improvise.img_module_{{ event.x_event_module }}"
+                                    class="d-block position-absolute top-50 start-50"
+                                    alt="Picto module" />
+                            </span>
+                        </section>
+                    </div>
+                </div>
+                <t t-out="0" />
+            </div>
+        </xpath>
+    </template>
+
+    <!-- Page content -->
+    <template id="event_description_full" inherit_id="website_event.event_description_full"
+        name="Improvise - Event Description" track="1">
+
+        <!-- Add breadcrumb -->
+        <xpath expr="//*[hasclass('row')]" position="before">
+            <div class="px-3">
+                <a href="/event">
+                    <i class="fa fa-long-arrow-left me-3" />
+                    <span>Retour aux cours</span>
+                </a>
+            </div>
+        </xpath>
+
+        <!-- Remove Subscription Modal -->
+        <!--
+        <xpath expr="//*[@t-call='website_event.modal_ticket_registration']" position="replace" />
+        -->
+
+        <!-- Remove banner -->
+        <xpath expr="//*[@t-call='website.record_cover']" position="replace" />
+
+        <!-- Remove navbar -->
+        <xpath expr="//*[@t-call='website_event.navbar']" position="replace" />
+
+        <!-- Remove negative margin & add vertical padding -->
+        <xpath expr="//section" position="attributes">
+            <attribute name="class" add="py-5" separator=" " />
+        </xpath>
+
+        <!-- Remove h-100 -->
+        <xpath expr="//section/div/*[hasclass('row')]" position="attributes">
+            <attribute name="class" remove="h-100" separator=" " />
+        </xpath>
+
+        <!-- Remove box shadow on main col -->
+        <xpath expr="//*[@id='o_wevent_event_main_col']" position="attributes">
+            <attribute name="class" remove="shadow-sm" separator=" " />
+        </xpath>
+
+        <!-- Modify sidebar design -->
+        <xpath expr="//*[hasclass('justify-content-end')]" position="attributes">
+            <attribute name="class" add="o_wevent_theme_bg_light shadow-sm rounded"
+                remove="col-xl-3" separator=" " />
+        </xpath>
+
+        <!-- Pictos -->
+        <xpath expr="//*[@data-bs-toggle='dropdown']" position="replace">
+            <a href="#" role="button" data-bs-toggle="dropdown" class="d-block dropdown mt-3">
+                <p class="mb-0 d-flex align-items-center justify-content-start">
+                    <img src="/web/image/website_improvise.img_icons_calendar" width="18"
+                        alt="Picto calendrier" class="me-2" />
+                    <span>Add to Calendar</span>
+                </p>
+            </a>
+        </xpath>
+        <xpath expr="//*[@t-att-href='event._google_map_link()']" position="replace">
+            <a t-att-href="event._google_map_link()" target="_blank" class="mt-3">
+                <p class="mb-0 d-flex align-items-center justify-content-start">
+                    <img src="/web/image/website_improvise.img_icons_compas" width="18"
+                        alt="Picto boussole" class="me-2" />
+                    <span>Get the direction</span>
+                </p>
+            </a>
+        </xpath>
+
+        <!-- Add sessions -->
+        <xpath expr="//*[hasclass('dropdown-menu')]" position="after">
+            <div t-if="event.track_ids" class="d-block mt-4">
+                <a href="#" role="tab" data-bs-toggle="collapse" aria-expanded="false"
+                    class="collapsed" data-bs-target="#myCollapseTab_sessions">
+                    <u>Voir toutes les dates</u>
+                </a>
+                <div class="collapse" data-bs-parent="#myCollapse" role="tabpanel"
+                    id="myCollapseTab_sessions">
+                    <ul class="py-3">
+                        <li t-foreach="event.track_ids" t-as="track" class="text-underline">
+                            <p t-field="track.date" t-options='{"format": "d MMMM YYYY"}' />
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </xpath>
+
+
+        <!-- Remove Organizer in sidebar -->
+        <xpath expr="//*[@t-if='event.organizer_id']" position="replace" />
+
+    </template>
+
+    <!-- Registration Modal -->
+    <template id="modal_ticket_registration" inherit_id="website_event.modal_ticket_registration"
+        name="Improvise - Modal for tickets registration">
+        <!-- Remove modal header -->
+        <xpath expr="//*[hasclass('modal-header')]" position="replace" />
+        <!-- Remove close button -->
+        <xpath expr="//*[@data-bs-dismiss='modal']" position="replace" />
+        <xpath expr="//*[@data-bs-dismiss='modal']" position="replace" />
+        <!-- Remove the modal design -->
+        <xpath expr="//*[hasclass('modal')]" position="attributes">
+            <attribute name="class" remove="modal fade" add="d-block w-100" separator=" " />
+        </xpath>
+        <xpath expr="//*[hasclass('modal-dialog')]" position="attributes">
+            <attribute name="class" remove="modal-dialog" separator=" " />
+        </xpath>
+        <xpath expr="//*[hasclass('modal-body')]" position="attributes">
+            <attribute name="class" remove="modal-body px-3 py-2" separator=" " />
+        </xpath>
+        <xpath expr="//*[hasclass('modal-body')]" position="attributes">
+            <attribute name="class" remove="modal-body px-3 py-2" separator=" " />
+        </xpath>
+        <xpath expr="//*[hasclass('modal-content')]" position="attributes">
+            <attribute name="class" remove="modal-content" separator=" " />
+        </xpath>
+        <xpath expr="//*[hasclass('modal-footer')]" position="attributes">
+            <attribute name="class" remove="modal-footer border-top" add="text-end" separator=" " />
+        </xpath>
+        <xpath expr="//*[hasclass('modal-footer')]" position="attributes">
+            <attribute name="class" remove="modal-footer border-top" add="text-end mt-3"
+                separator=" " />
+        </xpath>
+        <xpath expr="//*[hasclass('col-md-8')]" position="attributes">
+            <attribute name="class" remove="col-12 col-md-8" add="col" separator=" " />
+        </xpath>
+        <xpath expr="//*[hasclass('col-md-4')]" position="attributes">
+            <attribute name="class" remove="col-md-4" add="col" separator=" " />
+        </xpath>
+        <xpath expr="//*[@id='o_wevent_tickets']" position="attributes">
+            <attribute name="class" remove="shadow-sm" separator=" " />
+        </xpath>
+        <xpath expr="//*[@id='o_wevent_tickets_collapse']" position="attributes">
+            <attribute name="class" remove="modal-body collapse show" separator=" " />
+        </xpath>
+        <!-- Change free tag -->
+        <xpath expr="//*[hasclass('badge')]" position="replace">
+            <span t-else="" class="fs-6">Free</span>
+        </xpath>
+        <xpath expr="//*[hasclass('text-uppercase')]" position="replace">
+            <span t-else="" class="fs-6">Free</span>
+        </xpath>
+
+    </template>
+
+    <!-- Register only if logged in -->
+    <template id="registration_template" inherit_id="website_event.registration_template"
+        name="Improvise - Registration">
+        <xpath expr="//button[@data-bs-target='#modal_ticket_registration']" position="replace">
+            <!-- if logged in -->
+            <t t-if="not website.is_public_user()">
+                <!-- Modified Subscription Modal-->
+                <!--<t
+                t-call="website_event.modal_ticket_registration"/>-->
+                <button t-if="event.event_registrations_open" type="button" data-bs-toggle="modal"
+                    data-bs-target="#modal_ticket_registration" class="btn btn-primary w-100">
+                    S'inscrire</button>
+            </t>
+            <!-- if logged out -->
+            <t t-else="">
+
+                <!-- Loop ticket prices -->
+                <t t-set="tickets"
+                    t-value="event.event_ticket_ids.filtered(lambda ticket: not ticket.is_expired)" />
+                <t t-set="first_ticket" t-value="False" />
+
+                <!-- Sold out -->
+                <span t-if="not event.event_registrations_open"
+                    class="badge bg-o-color-3 text-white">Ce cours est complet</span>
+
+                <!-- Prices -->
+                <div class="d-block w-100" t-if="tickets" t-foreach="tickets" t-as="ticket">
+                    <hr t-if="first_ticket" class="my-2 x_opacity_4" />
+                    <t t-set="first_ticket" t-value="True" />
+                    <div class="row w-100">
+                        <div class="col-8">
+                            <span class="x_font_family-heading fw-bold" t-field="ticket.name"
+                                style="font-size: 0.9rem;"></span>
+                        </div>
+                        <div class="col-4 pe-0 text-end">
+                            <t t-if="ticket.price">
+                                <t
+                                    t-if="(ticket.price - ticket.price_reduce) &gt; 0 and website.pricelist_id.discount_policy == 'without_discount'">
+                                    <del
+                                        t-if="website.show_line_subtotals_tax_selection == 'tax_excluded'"
+                                        class="text-danger me-1"
+                                        t-field="ticket.price"
+                                        t-options="{'widget': 'monetary', 'from_currency': event.company_id.sudo().currency_id, 'display_currency': website.currency_id}" />
+                                    <del t-else=""
+                                        class="text-danger me-1"
+                                        t-field="ticket.price_incl"
+                                        t-options="{'widget': 'monetary', 'from_currency': event.company_id.sudo().currency_id, 'display_currency': website.currency_id}" />
+                                </t>
+                                <span
+                                    t-if="website.show_line_subtotals_tax_selection == 'tax_excluded'"
+                                    class="fs-5"
+                                    t-field="ticket.price_reduce"
+                                    t-options="{'widget': 'monetary', 'from_currency': event.company_id.sudo().currency_id, 'display_currency': website.currency_id}" />
+                                <span t-else=""
+                                    t-field="ticket.price_reduce_taxinc"
+                                    class="fs-6"
+                                    t-options="{'widget': 'monetary', 'from_currency': event.company_id.sudo().currency_id, 'display_currency': website.currency_id}" />
+                                <span itemprop="price" class="d-none" t-out="ticket.price" />
+                                <span itemprop="priceCurrency" class="d-none"
+                                    t-out="website.currency_id.name" />
+                            </t>
+                            <span t-else="" class="fs-5">Free</span>
+                        </div>
+                    </div>
+                </div>
+
+                <hr class="d-block w-100 x_opacity_0" />
+
+                <!-- Buttons -->
+                <div t-if="event.event_registrations_open">
+                    <a t-attf-href="/web/login?redirect=/event/#{event.id}/register/"
+                        class="btn btn-primary w-100">Connecte-toi pour t'inscrire</a>
+                    <hr class="w-50 mx-auto my-3 mb-2 x_opacity_4" />
+                    <p class="d-block w-100 text-center fs-p">
+                        <small style="font-size: 0.8rem;">Tu es nouveau ici? <a
+                                t-attf-href="/web/signup?redirect=/event/#{event.id}/register/"
+                                t-if="event.event_registrations_open"
+                                class="text-decoration-underline">Créer un compte</a></small>
+                    </p>
+                </div>
+            </t>
+        </xpath>
+    </template>
+
+</odoo>

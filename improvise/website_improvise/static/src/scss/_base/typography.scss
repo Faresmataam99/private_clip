@@ -1,0 +1,42 @@
+//font awesome
+.fa.rounded.fa-2x {
+    width: 3.7rem;
+    height: 3.7rem;
+    line-height: 3.7rem;
+    font-size: 1.5rem;
+}
+a:not(.btn) {
+    transition: $transition;
+    &:hover {
+        text-decoration: none !important;
+        opacity: 0.6 !important;
+        .fa.fa-plus:before {
+            transform: rotate(180deg);
+        }
+    }
+}
+.fa.fa-plus {
+    font-size: 0;
+    &:before {
+        display: block !important;
+        font-size: $font-size-base;
+        width: 15px;
+        height: 15px;
+        transition: $transition;
+    }
+}
+div#wrapwrap.o_header_overlay > header:not(.o_header_affixed):not(.o_top_menu_collapse_shown) > .navbar .btn-primary,
+.o_cc5 .btn-primary,
+.btn-primary {
+    color: white !important;
+    &:hover {
+        color: white !important;
+    }
+}
+/* .btn-light {
+    @extend .btn-secondary;
+    background-color: white;
+}
+.text-bg-light {
+    background-color: o-color('o-color-2') !important;
+} */

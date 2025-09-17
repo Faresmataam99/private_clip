@@ -1,0 +1,257 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+
+    <!-- About -->
+    <record id="website_improvise.about" model="website.page">
+        <field name="is_published" eval="True" />
+        <field name="key">website_improvise.about</field>
+        <field name="name">À propos</field>
+        <field name="type">qweb</field>
+        <field name="url">/a-propos</field>
+        <field name="website_id">1</field>
+        <field name="header_overlay" eval="True"/>
+        <field name="arch" type="xml">
+            <t name="About" t-name="website_improvise.about">
+                <t t-call="website.layout">
+
+                    <!-- Title -->
+                    <t t-set="additional_title" t-value="'À propos'" />
+
+                    <!-- Content -->
+                    <div id="wrap" class="oe_structure">
+
+                        <section class="s_cover bg-black-50 o_colored_level pt200 pb232 s_parallax_no_overflow_hidden oe_img_bg o_bg_img_center" data-scroll-background-ratio="0" data-snippet="s_cover" data-name="Cover" style="background-image: url(/website_improvise/static/src/img/_content/about-banner.png);">
+                            <div class="o_we_bg_filter bg-black-50"/>
+                            <div class="s_allow_columns container">
+                                <h1 class="h2 text-center">Improvise!, c'est une équipe <br/>&amp;amp; une vision de <br/>l'improvisation</h1>
+                                <div class="s_hr text-start pb88 pt88" data-snippet="s_hr" data-name="Separator">
+                                    <hr class="w-100 mx-auto" style="border-top-style: solid; border-top-width: 0px;" />
+                                </div>
+                            </div>
+                        </section>
+
+                          <!-- Image + Text -->
+                          <section class="s_text_image pt80 pb32 o_colored_level o_cc o_cc1" data-snippet="s_image_text" data-name="Image - Text">
+                            <div class="container">
+                                <div class="row align-items-center">
+                                    <div class="pt16 pb16 pe-lg-5 o_colored_level col-lg-6 o_animate o_anim_slide_in o_anim_from_bottom" style="--wanim-intensity: 15; animation-delay: 0.4s; animation-duration: 0.6s;">
+                                        <h2>Des coachs d'impro bienveillants &amp; expérimentés</h2>
+                                        <p>Pour t'accompagner lors de la <strong>découverte de l'improvisation</strong>, tu es entouré.e d'une équipe de choc !</p>
+                                        <p>Tous nos <strong>coachs</strong> sont comédiens-improvisateurs et se produisent régulièrement sur scène. En plus de leur <strong>expérience scénique</strong>, ils ont participé à des formations et stages organisés par la <strong>Fédération Belge d'Improvisation Amateur</strong> (FBIA) pour se former à la pédagogie et à des <strong>concepts novateurs d'improvisation</strong>. Soucieux de sans cesse s'améliorer, les coachs continuent de se former par des lectures et par la fréquentation de coachs internationaux.</p>
+                                    </div>
+                                    <div class="pt16 pb16 o_colored_level col-lg-6 o_animate o_anim_slide_in o_anim_from_bottom" style="--wanim-intensity: 15; animation-delay: 0.3s; animation-duration: 0.6s;">
+                                        <img src="/website_improvise/static/src/img/_content/about-info2x-600x550.jpg" class="img img-fluid mx-auto rounded" alt="Photo famille impro"  />
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- quote 1 -->
+                        <section class="s_three_columns pt32 pb32 o_colored_level o_cc o_cc1" data-vcss="001" data-snippet="s_three_columns" data-name="Columns">
+                            <div class="o_container_small">
+                                <div class="row d-flex align-items-stretch">                                    
+                                    <div class="s_col_no_bgcolor pt16 pb16 col-lg-12 o_animate o_anim_slide_in o_anim_from_bottom" style="--wanim-intensity: 15; animation-delay: 0.4s; animation-duration: 0.6s;">
+                                        <div class="card h-100 overflow-visible">
+                                            <img src="/web/image/website_improvise.img_profile_4" class="img img-fluid d-block mx-auto rounded-circle o_animate position-absolute start-50 translate-middle" width="80" height="80" alt="Photo profile Simon"  />
+                                            <div class="card-body o_cc o_cc3 p-5 pt64" style="background-color: #f6f8f8 !important;">
+                                                <img src="/web/image/website_improvise.img_quote" class="img img-fluid d-block mx-auto o_animate position-absolute start-100 top-0 pt-4 ms-n5 translate-middle-x x_index_1" width="60" height="60" alt="Quote picto" />
+                                                <h2 class="position-relative h5 x_font_family-content x_index_2 text-center">Improvise! est un peu comme une grande famille</h2>
+                                                <p class="position-relative card-text x_index_2 text-center">Pratiquant un métier stressant, j'ai pris la décision de faire de l'improvisation théâtrale pour me permettre d'évacuer la pression. Dire que cet objectif a été accompli est un doux euphémisme. En effet, lorsque je me suis inscrit, j'étais loin de me douter du bien que cela m'apporterait. Je pensais ne rien y apprendre de particulier (car déjà très à l'aise en public et assertif de par ma profession) et simplement …</p>
+                                                <p class="position-relative card-text x_index_2 text-center">- Simon Mouillard-Garcia, Représentant Commercial - 24 ans</p>
+                                            </div>
+                                        </div>
+                                    </div>                                    
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- Slider -->
+                        <section class="s_text_image pb32 o_colored_level pt128 o_cc o_cc1" data-snippet="s_image_text" data-name="Image - Text" style="position: relative; background-color: rgb(246, 248, 249);" data-oe-shape-data="{'shape':'web_editor/Origins/14_001','colors':{'c3':'#FFFFFF','c4':'#FFFFFF'},'flip':['y']}">
+                            <div class="o_we_shape o_web_editor_Origins_14_001" style="background-image: url('/web_editor/shape/web_editor%2FOrigins%2F14_001.svg?c3=%23FFFFFF&amp;c4=%23FFFFFF&amp;flip=y'); background-position: 50% 0%;"/>
+                            <div class="container">
+                                <div class="row align-items-center">
+                                    <div class="col-lg-6 o_colored_level ps-0 pe-0 o_anim_slide_in o_animate o_anim_from_bottom" style="--wanim-intensity: 15; animation-delay: 0.3s; animation-duration: 0.6s;">
+
+                                        <section class="s_image_gallery o_slideshow o_colored_level s_image_gallery_indicators_arrows_boxed pt0" data-vcss="001" data-columns="3" style="height: 500px; overflow: hidden; background-image: none;" data-snippet="s_image_gallery" data-name="Image Gallery">
+                                            <div class="container">
+                                                <div id="slideshow_1694523389581" class="carousel slide" data-bs-ride="carousel" data-bs-interval="0" style="margin: 0;">
+                                                    <div class="carousel-inner" style="padding: 0;">
+                                                        <div class="carousel-item active">
+                                                            <img class="img img-fluid d-block rounded" src="/website_improvise/static/src/img/_content/commu-12x-600x550.jpg" data-name="Image" data-index="0" />
+                                                        </div>
+                                                        <div class="carousel-item">
+                                                            <img class="img img-fluid d-block rounded" src="/website_improvise/static/src/img/_content/commu-22x-600x550.jpg" data-name="Image" data-index="1" />
+                                                        </div>
+                                                        <div class="carousel-item">
+                                                            <img class="img img-fluid d-block rounded" src="/website_improvise/static/src/img/_content/commu-32x-600x550.jpg" data-name="Image" data-index="2" />
+                                                        </div>
+                                                        <div class="carousel-item">
+                                                            <img class="img img-fluid d-block rounded" src="/website_improvise/static/src/img/_content/commu-42x-600x550.jpg" data-name="Image" data-index="3" />
+                                                        </div>
+                                                    </div>
+
+                                                    <ul class="carousel-indicators">
+                                                        <li class="o_indicators_left text-center d-none" aria-label="Previous" title="Previous">
+                                                            <i class="fa fa-chevron-left"/>
+                                                        </li>
+                                                        
+                                                        <li data-bs-target="#slideshow_1694523389581" data-bs-slide-to="0" style="background-image: url(/website_improvise/static/src/img/_content/commu-12x-600x550.jpg)" class="active"/>
+                                                        <li data-bs-target="#slideshow_1694523389581" data-bs-slide-to="1" style="background-image: url(/website_improvise/static/src/img/_content/commu-22x-600x550.jpg)"/>
+                                                        <li data-bs-target="#slideshow_1694523389581" data-bs-slide-to="2" style="background-image: url(/website_improvise/static/src/img/_content/commu-32x-600x550.jpg)"/>
+                                                        <li data-bs-target="#slideshow_1694523389581" data-bs-slide-to="3" style="background-image: url(/website_improvise/static/src/img/_content/commu-42x-600x550.jpg)"/>
+                                                        
+                                                        <li class="o_indicators_right text-center d-none" aria-label="Next" title="Next">
+                                                            <i class="fa fa-chevron-right"/>
+                                                        </li>
+                                                    </ul>
+
+                                                    <a class="carousel-control-prev o_we_no_overlay o_not_editable" href="#slideshow_1694523389581" data-bs-slide="prev" aria-label="Previous" title="Previous">
+                                                        <span class="fa fa-chevron-left fa-2x text-white"/>
+                                                        <span class="visually-hidden">Previous</span>
+                                                    </a>
+                                                    <a class="carousel-control-next o_we_no_overlay o_not_editable" href="#slideshow_1694523389581" data-bs-slide="next" aria-label="Next" title="Next">
+                                                        <span class="fa fa-chevron-right fa-2x text-white"/>
+                                                        <span class="visually-hidden">Next</span>
+                                                    </a>
+                                                </div>
+                                            </div>
+                                        </section>
+
+                                    </div>
+                                    <div class="col-lg-6 ps-lg-5 pt16 pb16 o_colored_level o_animate o_anim_slide_in o_anim_from_bottom" style="--wanim-intensity: 15; animation-delay: 0.4s; animation-duration: 0.6s;">
+                                        <h2>Une communauté soudée &amp; amicale autour de l'impro</h2>
+                                        <p>Improvise! rassemble des personnes de tous âges partageant la même envie de découverte de l'improvisation et de dépassement de soi. Pas étonnant que de belles amitiés surviennent dans tous nos ateliers !</p>
+                                        <p>Plusieurs fois par an, tu es invité.e à des activités avec ton groupe : verre de rentrée, spectacle coachs-élèves, restaurant de fin d'année, barbecue l'été, weekend Improvise!, sortie à Bruxelles pour voir un <strong>spectacle d'improvisation</strong> professionnel… et tant d'autres !</p>
+                                        <p>Enfin, dès ton inscription, tu es invité.e à rejoindre notre groupe Facebook réservé aux <strong>membres Improvise!</strong>. Une sortie improvisée en soirée, un spectacle intéressant le week-end, un nouveau <strong>concept d'impro</strong> organisé par Improvise! : tu es au courant de tout !</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- quote 2 -->
+                        <section class="s_three_columns pt32 pb32 o_colored_level o_cc o_cc1" data-vcss="001" data-snippet="s_three_columns" data-name="Columns" style="background-image: linear-gradient(0deg, rgb(255, 255, 255) 0%, rgb(246, 248, 248) 100%);">
+                            <div class="o_container_small">
+                                <div class="row d-flex align-items-stretch">                                    
+                                    <div class="s_col_no_bgcolor pt16 pb16 col-lg-12 o_animate o_anim_slide_in o_anim_from_bottom" style="--wanim-intensity: 15; animation-delay: 0.4s; animation-duration: 0.6s;">
+                                        <div class="card h-100 overflow-visible">
+                                            <img src="/web/image/website_improvise.img_profile_5" class="img img-fluid d-block mx-auto rounded-circle o_animate position-absolute start-50 translate-middle" width="80" height="80" alt="Photo profile Steph"  />
+                                            <div class="card-body o_cc o_cc3 p-5 pt64" style="background-color: #f6f8f8 !important;">
+                                                <img src="/web/image/website_improvise.img_quote" class="img img-fluid d-block mx-auto o_animate position-absolute start-100 top-0 pt-4 ms-n5 translate-middle-x x_index_1" width="60" height="60" alt="Quote picto"  />
+                                                <h2 class="position-relative h5 x_font_family-content text-center x_index_2">À l'aise et accueilli chaleureusement</h2>
+                                                <p class="position-relative card-text text-center x_index_2">Il faut savoir que depuis quelques mois, l'improvisation était quelque chose que je voulais commencer. L'initiation était une occasion en or pour moi de la découvrir et de voir si effectivement c'était une activité que j’aimerais continuer en m’y investissant plus. J’y suis entré avec un grand nombre d'inconnus et dès la première séance, je m'y suis senti à l'aise et accueilli chaleureusement. En plus de la bonne ambiance générale, …</p>
+                                                <p class="position-relative card-text text-center x_index_2">- Stéphane Bissot, Médiateur scolaire - 25 ans</p>
+                                            </div>
+                                        </div>
+                                    </div>                                    
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- Video-->
+                        <section class="s_text_block pt40 pb40 o_colored_level" data-snippet="s_text_block" data-name="Text" style="background-image: none; position: relative;" data-oe-shape-data="{'shape':'web_editor/Origins/11_001','colors':{'c3':'#F7F8F9','c4':'#FFFFFF'},'flip':['y']}">
+                            <div class="o_we_shape o_web_editor_Origins_11_001" style="background-image: url('/web_editor/shape/web_editor%2FOrigins%2F11_001.svg?c3=%23F7F8F9&amp;c4=%23FFFFFF&amp;flip=y'); background-position: 50% 100%;"/>
+                            <div class="container">
+                                <div class="s_col_no_bgcolor pt16 pb16 col-lg-10 offset-lg-1 o_animate o_anim_slide_in o_anim_from_bottom" style="--wanim-intensity: 15; animation-delay: 0.4s; animation-duration: 0.6s;">
+                                    <div data-oe-expression="//www.youtube.com/embed/IajHfZrqS4w?rel=0&amp;autoplay=0&amp;controls=0" class="media_iframe_video">
+                                        <div class="css_editable_mode_display"/>
+                                        <div class="media_iframe_video_size"/>
+                                        <iframe src="//www.youtube.com/embed/80mwfs_xAFE?rel=0&amp;autoplay=0" frameborder="0" allowfullscreen="allowfullscreen"/>
+                                    </div>
+                                    <p><br/></p>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- Title -->
+                        <section class="s_title o_colored_level o_cc o_cc1 pt40" data-vcss="001" data-snippet="s_title" data-name="Title" style="position: relative; background-color: rgb(247, 248, 249);"> 
+                            <div class="s_allow_columns o_container_small">
+                                <h2 class="x_weight_600 text-center">Des coachings d'impro fun et accessibles</h2>
+                                <p class="text-center">Chaque <strong>coaching</strong> est créé par plusieurs coachs et approuvé par l'ensemble de l'équipe.</p>
+                                <p class="text-center">Nos coachings sont constamment améliorés sur base des commentaires des participants, et nos coachs n'arrêtent jamais de se former !</p>
+                            </div>
+                        </section>
+
+                        <!-- 3 col -->
+                        <section class="s_three_columns pb32 pt32 o_colored_level o_cc o_cc1" data-vcss="001" data-snippet="s_three_columns" data-name="Columns" style="background-color: rgba(0, 0, 0, 0); background-image: linear-gradient(0deg, rgb(255, 255, 255) 0%, rgb(247, 248, 249) 100%);">
+                            <div class="container">
+                                <div class="row d-flex align-items-stretch">
+
+                                    <div class="col-12 s_col_no_bgcolor">
+                                        <h3 class="x_font_family-content text-center h4">Voici la structure classique d'une séance de 2h :</h3>
+                                    </div>
+                                    <div class="col-lg-4 s_col_no_bgcolor pt16 pb16 o_animate o_anim_slide_in o_anim_from_bottom x_index_3" style="--wanim-intensity: 15; animation-delay: 0.3s; animation-duration: 0.6s;">
+                                        <div class="card text-bg-white h-100 overflow-visible">
+                                            <div class="card-body">
+                                                <div class="x_card_top d-block position-relative my-4 mx-auto">
+                                                    <img src="/web/image/website_improvise.img_warmup" class="img img-fluid mx-auto" alt="Warm up illustration" />
+                                                </div>
+                                                <h3 class="card-title x_font_family-content h5 text-center"><font class="text-o-color-1">Échauffement</font></h3>
+                                                <p class="card-text text-center"><span style="font-size: 15px;"><font class="text-o-color-1">On se met en énergie et on se connecte à ses partenaires.</font></span></p>
+                                            </div>
+                                            <img src="/web/image/website_improvise.img_arrow" class="img img-fluid d-block mx-auto d-none d-lg-block position-absolute start-100 top-50 translate-middle mt-n4" width="140" alt="Arrow illustration"  />
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-4 s_col_no_bgcolor pt16 pb16 o_animate o_anim_slide_in o_anim_from_bottom x_index_2" style="--wanim-intensity: 15; animation-delay: 0.4s; animation-duration: 0.6s;">
+                                        <div class="card text-bg-white h-100 overflow-visible">
+                                            <div class="card-body">
+                                                <div class="x_card_top d-block position-relative my-4 mx-auto">
+                                                    <img src="/web/image/website_improvise.img_exercices" class="img img-fluid mx-auto" alt="Exercices illustration" />
+                                                </div>
+                                                <h3 class="card-title x_font_family-content h5 text-center"><font class="text-o-color-1">Exercices &amp; jeux préparatoires</font></h3>
+                                                <p class="card-text text-center"><span style="font-size: 15px;"><font class="text-o-color-1">On apprend et on pratique.</font></span></p>
+                                            </div>
+                                            <img src="/web/image/website_improvise.img_arrow" class="img img-fluid d-block mx-auto d-none d-lg-block position-absolute start-100 top-50 translate-middle mt-n4" width="140" alt="Arrow illustration"  />
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-4 s_col_no_bgcolor pt16 pb16 o_animate o_anim_slide_in o_anim_from_bottom x_index_1" style="--wanim-intensity: 15; animation-delay: 0.5s; animation-duration: 0.6s;">
+                                        <div class="card text-bg-white h-100 overflow-visible">
+                                            <div class="card-body">
+                                                <div class="x_card_top d-block position-relative my-4 mx-auto">
+                                                    <img src="/web/image/website_improvise.img_final" class="img img-fluid mx-auto" alt="Final Exercice illustration" />
+                                                </div>
+                                                <h3 class="card-title x_font_family-content h5 text-center"><font class="text-o-color-1">Exercice final</font></h3>
+                                                <p class="card-text text-center"><span style="font-size: 15px;"><font class="text-o-color-1">On met en application les concepts appris et on improvise !</font></span></p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                
+                                </div>
+                            </div>
+                        </section>
+
+                         <!-- Paragraph -->
+                         <section class="s_title o_colored_level o_cc o_cc1 pt40 pb40" data-vcss="001" data-snippet="s_title" data-name="Title" style="position: relative;"> 
+                            <div class="s_allow_columns o_container_small">
+                                <p class="text-center">En plus cela, bénéfice de <strong>fiches formatives dans ton compte utilisateur</strong>, adaptées à ton module en cours ! Des articles de blog et des vidéos YouTube sont également disponibles pour conceptualiser ce que tu as expérimenté en atelier.</p>
+                            </div>
+                        </section>
+
+                        <!-- Two col -->
+                        <section class="s_three_columns pt48 pb32 o_colored_level o_cc o_cc3" data-vcss="001" data-snippet="s_three_columns" data-name="Columns">
+                            <div class="container">
+                                <div class="row d-flex align-items-stretch">
+                                    <div class="s_col_no_bgcolor pt16 pb16 col-lg-6 o_anim_slide_in o_anim_from_bottom" style="--wanim-intensity: 15; animation-delay: 0.3s; animation-duration: 0.3s;">
+                                        <h2 class="text-center h3 mb-2">Tu veux en savoir plus</h2>
+                                        <p class="text-center">sur la façon dont on crée un coaching ?</p>
+                                        <p class="lead text-center"><a href="/blog"><font class="text-o-color-3"><span class="fa fa-plus me-3" contenteditable="false" />Un article de blog en parle !</font></a><br/></p>
+                                    </div>
+                                    <div class="s_col_no_bgcolor pt16 pb16 col-lg-6 o_anim_slide_in o_anim_from_bottom" style="--wanim-intensity: 15; animation-delay: 0.3s; animation-duration: 0.6s;">
+                                        <h2 class="text-center h3 mb-2">Nos cours</h2>
+                                        <p class="text-center">Alors l'impro, c'est fait pour toi ? É.v.i.d.e.m.m.e.n.t !</p>
+                                        <p class="lead text-center"><a href="/events"><font class="text-o-color-3"><span class="fa fa-plus me-3" contenteditable="false" />Découvre nos cours</font></a><br/></p>
+                                    </div>
+                                    
+                                </div>
+                            </div>
+                        </section>
+            
+
+                    </div>
+
+                </t>
+            </t>
+        </field>
+    </record>
+
+</odoo>

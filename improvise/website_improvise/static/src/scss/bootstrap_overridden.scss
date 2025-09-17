@@ -1,0 +1,159 @@
+$enable-responsive-font-sizes:      true;
+
+//headings
+$h1-font-size:                      6rem;
+$h2-font-size:                      3.7rem;
+$h3-font-size:                      2.3rem;
+$h4-font-size:                      1.5rem;
+
+$headings-font-weight:              600;
+$lead-font-weight:                  500;
+$headings-margin-bottom:            1.875rem;
+$headings-line-height:              1.2;
+
+//base
+$font-size-base:                    1.05rem; 
+$font-weight-base:                  300;    
+$paragraph-margin-bottom:           1.875rem;
+$font-weight-normal:                500;
+$font-weight-bold:                  700;
+$font-weight-bolder:                700;
+$line-height-base:                  1.5;
+$line-height-sm:                    1.25;
+$line-height-lg:                    2;
+
+//card
+$card-border-width:                 0;
+$card-title-spacer-y:               1.5rem;
+$card-spacer-y:                     2rem;
+$card-spacer-x:                     2rem;
+$card-box-shadow:                   none;
+
+$border-radius:                     8px;
+
+//shadow
+$box-shadow:                        0 .5rem 2rem rgba(o-color("o-color-1"), .15);
+$box-shadow-sm:                     0 .125rem 1rem rgba(o-color("o-color-1"), .03);
+$box-shadow-lg:                     0 1rem 3rem rgba(o-color("o-color-1"), .175);
+
+//pagination
+$pagination-bg:                     white;
+$pagination-border-width:           0;
+$pagination-color:                  o-color("primary");
+$pagination-line-height:            34px;
+//hover
+$pagination-hover-bg:               #e3e8e8;
+//active
+$pagination-active-color:           o-color("primary");
+$pagination-active-bg:              rgba(o-color('primary'), 0.2);
+//disabled
+$pagination-disabled-color:         #c9cecf;
+$pagination-disabled-bg:            transparent;
+
+//nav
+$nav-link-font-size:                0.75rem;
+$nav-link-padding-y:                1rem;
+
+$navbar-light-color:                o-color('primary');
+$navbar-light-active-color:         o-color('o-color-4');
+$navbar-light-hover-color:          o-color('o-color-4');
+$navbar-light-disabled-color:       rgba(o-color('o-color-4'), .5);
+
+//breadcrumbs
+$breadcrumb-padding-y:              0;
+$breadcrumb-padding-x:              0;
+$breadcrumb-item-padding:           .7rem;
+
+$breadcrumb-margin-bottom:          1rem;
+
+$breadcrumb-bg:                     transparent;
+$breadcrumb-divider-color:          o-color("o-color-2");
+$breadcrumb-active-color:           o-color("o-color-2");
+$breadcrumb-divider:                "\f105";
+
+$breadcrumb-border-radius:          8px;
+
+//input
+$input-btn-focus-width:             0;
+$input-border-color:                o-color('o-color-1');
+$input-color:                       o-color('o-color-1');
+$input-font-size:                   0.9rem;
+$input-line-height:                 1;
+$input-placeholder-color:           o-color('o-color-1');
+$input-padding-y:                   0.9375rem;
+$input-padding-x:                   1.25rem;
+$input-bg:                          o-color("o-color-6");
+$input-border-radius:               8px;
+$input-box-shadow:                  inset 0px 0px 8px rgba(21, 91, 102, 0.08);
+$input-bg:                          #f6f8f8;
+$input-focus-bg:                    o-color('o-color-2');
+$input-border-width:                1px;
+
+//dropdown
+$dropdown-font-size:                0.9rem;
+
+//input small
+$input-padding-y-sm:                0.8rem;
+$input-padding-x-sm:                1rem;
+$input-font-size-sm:                0.7rem;
+$input-border-radius-sm:            8px;
+
+//btn medium
+$btn-padding-y:                     1.1rem;
+$btn-padding-x:                     1.8rem;
+$btn-font-size:                     0.9rem;
+
+//btn small
+$btn-padding-y-sm:                  0.5rem;
+$btn-padding-x-sm:                  0.8rem;
+$btn-font-size-sm:                  0.7rem;
+
+//btn big
+$input-btn-padding-y-lg:            1.2rem;
+$input-btn-padding-x-lg:            2rem;
+$input-btn-font-size-lg:            0.9rem;
+
+//label
+$form-label-margin-bottom:          .5rem;
+$form-label-font-size:              0.9rem;
+$form-label-color:                  o-color('o-color-1');
+
+//focus
+$input-focus-box-shadow:            inset 0px 0px 8px rgba(21, 91, 102, 0.08);
+$input-focus-border-color:          o-color('o-color-1');
+
+//badge
+$badge-font-size:                   .8rem;
+$badge-font-weight:                 400;
+$badge-color:                       white;
+$badge-padding-y:                   .5rem;
+$badge-padding-x:                   .65rem;
+$badge-border-radius:               3px;
+
+//grid container
+$grid-columns:                      12;
+$grid-gutter-width:                 20px;
+
+$container-max-widths: (
+                                    sm: 540px,
+                                    md: 900px,
+                                    lg: 960px,
+                                    xl: 1240px,
+                                    xxl: 1320px
+);
+//breakpoints
+$grid-breakpoints: (
+                                    xs: 0,
+                                    sm: 576px,
+                                    md: 768px,
+                                    lg: 992px,
+                                    xl: 1200px,
+                                    xxl: 1400px
+);
+
+// scss-docs-start theme-color-variables
+$light:                             o-color('o-color-6');
+
+$theme-colors: (
+  "light":                          $light,
+);

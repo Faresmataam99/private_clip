@@ -1,0 +1,107 @@
+// ------------------------------------------------------------------------------ //
+// PRESETS
+// ------------------------------------------------------------------------------ //
+
+$o-website-values-palettes: (
+    (
+        // Colors
+        'color-palettes-name':              'improvise',
+
+        // Fonts
+        'font':                             'Poppins',
+        'headings-font':                    'Crimson Text',
+        'navbar-font':                      'Poppins',
+        'buttons-font':                     'Poppins',
+
+        // Buttons
+        'btn-secondary-outline':            true,
+
+        // Header
+        'header-template':                  'improvise',
+        'hamburger-position':               'center',
+        'logo-height':                      3.3rem,
+        'fixed-logo-height':                2.3rem,
+        'header-font-size':                 .8rem,
+
+        // Footer
+        'footer-template':                  'improvise', 
+
+    ),
+);
+
+
+// ------------------------------------------------------------------------------ //
+// FONTS
+// ------------------------------------------------------------------------------ //
+
+$o-theme-font-configs: (
+    'Poppins': (
+        'family':                           ('Poppins', sans-serif),
+        'url':                              'Poppins:italic,100,200,300,400,500,600,700,900',
+        'properties' : (
+            'base': (
+                'font-size-base':           1rem,
+            ),
+        ),
+    ),
+    'Crimson Text': (
+        'family':                           ('Crimson Text', sans-serif),
+        'url':                              'Crimson+Text:italic,400,600,700',
+        'properties' : (
+            'base': (
+                'font-size-base':           1rem,
+            ),
+        ),
+    ),
+    
+);
+
+
+// ------------------------------------------------------------------------------ //
+// COLORS
+// ------------------------------------------------------------------------------ //
+
+$o-color-palettes: map-merge($o-color-palettes,
+    (
+        'improvise': (
+            'o-color-1':                    #144551,
+            'o-color-2':                    #fff4f2,
+            'o-color-3':                    #FF6B47,
+            'o-color-4':                    #FFFFFF,
+            'o-color-5':                    #051c1e,
+            //extra
+            'o-color-6':                    #e8f4f7,
+            'o-color-7':                    #61b5ca,
+
+            'menu':                         5,
+            'footer':                       5,
+            'copyright':                    5,
+
+            //palette 1
+            'o-cc1-headings':               'o-color-1',
+            'o-cc1-btn-primary':            'o-color-3',
+            'o-cc1-btn-primary-text':       'o-color-2',
+            'o-cc1-btn-secondary':          'o-color-1',
+            'o-cc1-link':                   'o-color-3',
+            'o-cc1-text':                   'o-color-1',
+
+            //palette 2
+            'o-cc2-text':                   'o-color-5',
+            'o-cc2-link':                   'o-color-5',
+            'o-cc2-headings':               'o-color-5',          
+
+            //palette 4
+            'o-cc3-headings':               'o-color-1',          
+
+            //palette 4
+            'o-cc4-link':                   'o-color-4',
+            'o-cc4-btn-primary':            'o-color-3',
+
+            //palette 5
+            'o-cc5-link':                   'o-color-2',
+            'o-cc5-btn-primary':            'o-color-3',
+        ),
+    )
+);
+
+$o-selected-color-palettes-names: append($o-selected-color-palettes-names, 'improvise');
